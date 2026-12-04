@@ -109,7 +109,7 @@ Gravity models and iterative proportional fitting.
 <p>Sponsoring maintenance and new features is the most direct way to get the fixes and features your projects need. To talk about sponsorship, write to [aequilibrae@outerloop.io](mailto:aequilibrae@outerloop.io).</p>
 </div>
 <ul class="ae-sponsors__logos" aria-label="Current sponsors">
-<li><a href="https://www.outerloop.io" target="_blank" rel="noopener"><img src="assets/sponsors/sponsor1.png" alt="Outer Loop Consulting"></a></li>
+<li><a href="https://www.outerloop.io" target="_blank" rel="noopener"><img src="assets/sponsors/outer-loop.svg" alt="Outer Loop Consulting"></a></li>
 <li><a href="https://www.ademe.fr" target="_blank" rel="noopener"><img src="assets/sponsors/sponsor2.png" alt="ADEME"></a></li>
 <li><a href="https://lafabriquedesmobilites.fr/" target="_blank" rel="noopener"><img src="assets/sponsors/sponsor3.png" alt="La Fabrique des Mobilités"></a></li>
 <li><a href="https://www.egis.fr/" target="_blank" rel="noopener"><img src="assets/sponsors/sponsor4.png" alt="Egis"></a></li>
