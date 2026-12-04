@@ -1,9 +1,9 @@
 /* Advisory board: full cards and the compact homepage strip */
 
 #advisory-board { max-width: 1120px; margin: 0 auto; }
-.ae-people { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin: var(--space-6) 0 var(--space-12); }
-@media (max-width: 991.98px) { .ae-people { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 575.98px) { .ae-people { grid-template-columns: 1fr; } .ae-person { flex-direction: column; gap: var(--space-4); } }
+.ae-people { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); margin: var(--space-6) 0 var(--space-12); }
+@media (max-width: 991.98px) { .ae-people { grid-template-columns: 1fr; } }
+@media (max-width: 575.98px) { .ae-person { flex-direction: column; gap: var(--space-4); } }
 
 .ae-person { display: flex; align-items: flex-start; gap: var(--space-6); padding: var(--space-6); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-1); color: var(--ink); scroll-margin-top: 80px; }
 .ae-person:target { border-color: var(--cobalt); }
@@ -12,7 +12,7 @@
 .ae-person .ae-person__name { font: 600 20px/26px var(--font-display); letter-spacing: -.01em; margin: 0; padding: 0; border: 0; }
 .ae-person__role { font: 400 14px/20px var(--font-sans); color: var(--ink-muted); margin: 0; }
 .ae-person__bio { font: 400 15px/24px var(--font-sans); color: var(--ink); margin: 0; }
-.ae-person__links { display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+.ae-person__links { display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; margin: auto 0 0; padding: var(--space-2) 0 0; }
 .ae-person__links li { margin: 0; padding: 0; }
 .ae-person .ae-person__link { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 0 var(--space-2); border-radius: var(--radius-sm); color: var(--ink-muted); text-decoration: none; font-size: 18px; transition: background-color .15s, color .15s; }
 .ae-person .ae-person__link:hover, .ae-person .ae-person__link:focus-visible { color: var(--cobalt-ink); background: var(--cobalt-soft); text-decoration: none; }
