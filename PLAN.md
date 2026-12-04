@@ -3,12 +3,25 @@
 A single Quarto website for AequilibraE, replacing the two Sphinx sites (Python and QGIS) now served
 from S3 + CloudFront at aequilibrae.com.
 
+## Status (4 December 2026)
+
+- **Phase 1 is done.**
+  - Theme, homepage, Advisory board, section placeholders, and a hidden style guide (`styleguide.qmd`).
+  - Docs-page features: breadcrumbs, the related-links box (`.ae-related`), and "Edit this page" and "Report an issue" links for the repo each page comes from (`ae-source` metadata).
+  - The Python examples gallery shell, with 4 placeholder examples.
+- **Phase 2 is under way.** `scripts/assemble.py` pulls the QGIS section from qaequilibrae's `docs/qgis/` and writes the channel settings (site URL, version label, analytics). The `--aequilibrae` option comes with the Python conversion.
+- **Phase 5 is under way** in qaequilibrae, on branch `pedro/documentation`. The work is still uncommitted.
+- **Phase 6:** `.github/workflows/site.yml` is written but has not run yet; it needs the secrets. qaequilibrae still has to add the dispatch steps listed in the README.
+- **Waiting on the Python conversion:** the example page (downloads, "Used in this example"), API reference styling, aequilibrae assembly, and version snapshots.
+
 ## Decisions
 
 | Topic | Decision |
 | --- | --- |
 | Technology | Quarto website, built as one project: one navigation and one search index |
-| Sections | Technical documentation · Python · QGIS · Professional services (link to outerloop.io/aequilibrae) |
+| Sections | Technical documentation · Python · QGIS · Professional services (link to outerloop.io/aequilibrae) · Advisory board (a page built from `advisory-board.yml`, with a strip on the homepage) |
+| Connection order | QGIS first, from qaequilibrae's `docs/qgis/`. The Python and technical sections are connected after the aequilibrae conversion; until then their pages here are placeholders |
+| Before cutover | Every channel deploys under `/next/` (repo variable `DEPLOY_PREFIX`); cutover empties the prefix |
 | Where content lives | In each product repo, next to the code. This repo holds the shell (theme, homepage, navigation, build) and pulls the content in at build time |
 | Technical documentation | Methods and data model: project structure and database tables, assignment algorithms, VDFs, route choice and transit theory, parameter file. Lives in the aequilibrae repo, versioned with the engine |
 | Python section | Install, getting started, example gallery, API reference, migration guides, version history, development |
@@ -66,9 +79,11 @@ Builds start in four ways:
 - A merge to `develop` in either product repo sends a `repository_dispatch` and rebuilds `/develop/`.
 - A release in either repo rebuilds `/latest/`. An aequilibrae release also creates its snapshot.
 - A push to `main` in this repo rebuilds both channels.
-- PR previews call this repo's build as a reusable workflow (`workflow_call`).
+- PRs in either product repo dispatch a preview build with their head commit, and dispatch again on close to delete it.
+  PRs in this repo build their own preview.
 
-When several builds queue up for the same channel, the newest one wins.
+All of this is `.github/workflows/site.yml`; the event types and payloads are in the README.
+When several builds queue up for the same channel, they deploy one at a time.
 
 ## Phases
 
@@ -98,8 +113,9 @@ When several builds queue up for the same channel, the newest one wins.
 
 ## Needed from Outer Loop
 
-- AWS credentials, the S3 bucket name and the CloudFront distribution ID as secrets in this repo.
-- A token in aequilibrae and qaequilibrae that can send `repository_dispatch` to this repo (the existing `ACCESS_TOKEN` may already be enough).
+- AWS credentials, the S3 bucket name and the CloudFront distribution ID as secrets in this repo (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`).
+- A secret `WEBSITE_DISPATCH_TOKEN` in aequilibrae and qaequilibrae that can send `repository_dispatch` to this repo.
+- The advisory board members: name, role, affiliation, photo, a short bio and links.
 - The logo SVG, drawn in `currentColor`, when it is ready.
 
 ## Risks to settle in the phase 2 prototype
@@ -109,3 +125,4 @@ When several builds queue up for the same channel, the newest one wins.
 - **Downloads and build time:** examples that download data (for example Overture) slow builds and can fail on the network. Budget the build time and cache the downloads where possible.
 - **Search index:** with about 200 API pages the index gets large. Check search quality and payload size, and leave Algolia as a fallback.
 - **Example plots:** these should move to the Scientific Colour Maps (`cmcrameri`) to follow the brand. This is a later pass and doesn't block launch.
+- **Links to the old site:** the QGIS pages link to Sphinx URLs under `/latest/python/` that disappear at cutover. Repoint them once the Python pages exist.
