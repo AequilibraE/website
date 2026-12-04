@@ -1,0 +1,5 @@
+---
+title: "API reference"
+---
+
+The reference for the modules, classes and functions of the aequilibrae package. It will be generated here from the package docstrings once the build pipeline is in place.

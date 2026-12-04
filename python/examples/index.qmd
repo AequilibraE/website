@@ -1,0 +1,5 @@
+---
+title: "Examples"
+---
+
+The example gallery. The examples will render here, with their outputs, once the build pipeline is in place.
