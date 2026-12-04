@@ -53,44 +53,33 @@ The QAequilibraE plugin: build, edit and run models in a map.
 
 <section class="ae-section ae-section--modules" aria-labelledby="modules-title">
 <div class="ae-wrap">
-<p class="ae-eyebrow">Python package</p>
+<p class="ae-eyebrow">Technical documentation</p>
 <h2 id="modules-title">What you can model</h2>
+Every model lives in one AequilibraE project, shared by the Python package and the QGIS plugin. [Project structure and data model &rarr;](technical/project-structure.qmd){.ae-more}
 
 ::::: {.ae-cards}
-::: {.ae-card icon="zone" title="The AequilibraE project" href="python/project.qmd"}
-Get to know the structure of a project.
+::: {.ae-card icon="network" title="Networks and graphs" href="technical/networks.qmd"}
+Links, nodes and modes, and the graphs every algorithm runs on.
 :::
 
-::: {.ae-card icon="timetable" title="Run module" href="python/run-module.qmd"}
-Run whole model pipelines.
+::: {.ae-card icon="travel-time" title="Path computation" href="technical/path-computation.qmd"}
+Shortest paths and skim matrices.
 :::
 
-::: {.ae-card icon="network" title="Network manipulation" href="python/network-manipulation.qmd"}
-Create and edit networks and models.
-:::
-
-::: {.ae-card icon="travel-time" title="Path computation" href="python/path-computation.qmd"}
-Skim matrices and shortest paths.
-:::
-
-::: {.ae-card icon="assignment" title="Traffic assignment" href="python/traffic-assignment.qmd"}
+::: {.ae-card icon="assignment" title="Traffic assignment" href="technical/traffic-assignment.qmd"}
 Static equilibrium with MSA, Frank-Wolfe, CFW and BFW.
 :::
 
-::: {.ae-card icon="matrix" title="Distribution" href="python/distribution.qmd"}
+::: {.ae-card icon="matrix" title="Trip distribution" href="technical/distribution.qmd"}
 Gravity models and iterative proportional fitting.
 :::
 
-::: {.ae-card icon="bus" title="Public transport" href="python/public-transport.qmd"}
-Import GTFS feeds, transit assignment and skimming.
+::: {.ae-card icon="bus" title="Public transport" href="technical/public-transport.qmd"}
+GTFS import, transit assignment and skimming.
 :::
 
-::: {.ae-card icon="route" title="Route choice" href="python/route-choice.qmd"}
+::: {.ae-card icon="route" title="Route choice" href="technical/route-choice.qmd"}
 Choice sets and route choice models.
-:::
-
-::: {.ae-card icon="intersection" title="Other applications" href="python/other-applications.qmd"}
-More ways to use the package.
 :::
 
 :::::
@@ -107,7 +96,7 @@ More ways to use the package.
 ::: {#advisory-strip}
 :::
 
-[Meet the advisory board &rarr;](advisory-board.qmd){.ae-advisory__more}
+[Meet the advisory board &rarr;](advisory-board.qmd){.ae-more}
 
 </div>
 </section>
