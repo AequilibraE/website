@@ -1,0 +1,5 @@
+---
+title: "Run module"
+---
+
+Defining model entry points and their default arguments in the project's run module and parameter file, so that a model can be run from a single call.

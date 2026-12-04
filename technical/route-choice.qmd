@@ -1,0 +1,5 @@
+---
+title: "Route choice"
+---
+
+Choice-set generation algorithms and the path-size logit model used to assign trips to the routes in each choice set.

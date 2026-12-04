@@ -1,5 +1,5 @@
 ---
-title: "Python"
+title: "AequilibraE for Python"
 ---
 
-Placeholder.
+How to install and use the AequilibraE Python package: working with projects and networks, computing paths, assigning traffic and demand, and extending a model with your own code.

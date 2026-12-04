@@ -2,4 +2,4 @@
 title: "Technical documentation"
 ---
 
-Placeholder.
+The methods and data model behind AequilibraE, independent of the interface. The Python package and the QGIS plugin share the project structure, networks, algorithms and databases described here.

@@ -8,14 +8,13 @@ project:
 
 website:
   title: "AequilibraE"
+  description: "Documentation for AequilibraE, an open-source package for transportation modelling, available as a Python package and as a QGIS plugin."
   site-url: https://www.aequilibrae.com/latest/
   repo-url: https://github.com/AequilibraE/aequilibrae
-  search:
-    location: navbar
-    type: overlay
   page-navigation: true
   navbar:
     title: "AequilibraE"
+    search: true
     left:
       - text: "Technical documentation"
         href: technical/index.qmd
@@ -24,22 +23,82 @@ website:
       - text: "QGIS"
         href: qgis/index.qmd
     right:
-      - text: "Professional services"
+      - text: 'Professional services <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'
         href: https://www.outerloop.io/aequilibrae/
         target: _blank
+      - text: "latest"
+        menu:
+          - text: "Latest release"
+            href: https://www.aequilibrae.com/latest/
+          - text: "Development version"
+            href: https://www.aequilibrae.com/develop/
+          - text: "Previous versions"
+            href: versions.qmd
       - icon: github
         href: https://github.com/AequilibraE/aequilibrae
         aria-label: GitHub
+  search:
+    location: navbar
+    type: overlay
   sidebar:
     - id: technical
       title: "Technical documentation"
-      contents: technical
+      contents:
+        - text: "Overview"
+          href: technical/index.qmd
+        - technical/project-structure.qmd
+        - technical/networks.qmd
+        - technical/path-computation.qmd
+        - technical/traffic-assignment.qmd
+        - technical/distribution.qmd
+        - technical/public-transport.qmd
+        - technical/route-choice.qmd
     - id: python
       title: "Python"
-      contents: python
+      contents:
+        - section: "Get started"
+          contents:
+            - text: "Overview"
+              href: python/index.qmd
+            - python/installation.qmd
+            - python/migration-2.qmd
+        - section: "Modules"
+          contents:
+            - python/project.qmd
+            - python/run-module.qmd
+            - python/network-manipulation.qmd
+            - python/path-computation.qmd
+            - python/traffic-assignment.qmd
+            - python/distribution.qmd
+            - python/public-transport.qmd
+            - python/route-choice.qmd
+            - python/other-applications.qmd
+        - section: "Examples and reference"
+          contents:
+            - python/examples/index.qmd
+            - python/api/index.qmd
+        - python/development.qmd
     - id: qgis
       title: "QGIS"
-      contents: qgis
+      contents:
+        - text: "Overview"
+          href: qgis/index.qmd
+        - qgis/installation.qmd
+        - qgis/getting-started.qmd
+        - qgis/menus.qmd
+        - qgis/processing.qmd
+        - qgis/faq.qmd
+  page-footer:
+    left: "© 2026 AequilibraE developers · a product of [Outer Loop Consulting](https://www.outerloop.io)"
+    right:
+      - text: "GitHub"
+        href: https://github.com/AequilibraE
+      - text: "PyPI"
+        href: https://pypi.org/project/aequilibrae/
+      - text: "QGIS plugin"
+        href: https://plugins.qgis.org/plugins/qaequilibrae/
+      - text: "Licence"
+        href: https://github.com/AequilibraE/aequilibrae/blob/develop/LICENSE.TXT
 
 filters:
   - aequilibrae

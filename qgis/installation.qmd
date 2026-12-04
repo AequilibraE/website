@@ -1,0 +1,5 @@
+---
+title: "Installation"
+---
+
+How to install the plugin from the QGIS plugin repository on Windows, Linux and macOS, including the steps macOS needs to build AequilibraE from source.

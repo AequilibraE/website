@@ -1,0 +1,5 @@
+---
+title: "Distribution procedures"
+---
+
+Calibrating and applying gravity models and balancing matrices with iterative proportional fitting.
