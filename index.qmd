@@ -58,20 +58,8 @@ The QAequilibraE plugin: build, edit and run models in a map.
 Every model lives in one AequilibraE project, shared by the Python package and the QGIS plugin. [Project structure and data model &rarr;](technical/project-structure.qmd){.ae-more}
 
 ::::: {.ae-cards}
-::: {.ae-card icon="network" title="Networks and graphs" href="technical/networks.qmd"}
-Links, nodes and modes, and the graphs every algorithm runs on.
-:::
-
-::: {.ae-card icon="travel-time" title="Path computation" href="technical/path-computation.qmd"}
-Shortest paths and skim matrices.
-:::
-
 ::: {.ae-card icon="assignment" title="Traffic assignment" href="technical/traffic-assignment.qmd"}
 Static equilibrium with MSA, Frank-Wolfe, CFW and BFW.
-:::
-
-::: {.ae-card icon="matrix" title="Trip distribution" href="technical/distribution.qmd"}
-Gravity models and iterative proportional fitting.
 :::
 
 ::: {.ae-card icon="bus" title="Public transport" href="technical/public-transport.qmd"}
@@ -80,6 +68,18 @@ GTFS import, transit assignment and skimming.
 
 ::: {.ae-card icon="route" title="Route choice" href="technical/route-choice.qmd"}
 Choice sets and route choice models.
+:::
+
+::: {.ae-card icon="network" title="Networks and graphs" href="technical/networks.qmd"}
+Links, nodes and modes, and the graphs every algorithm runs on.
+:::
+
+::: {.ae-card icon="travel-time" title="Path computation" href="technical/path-computation.qmd"}
+Shortest paths and skim matrices.
+:::
+
+::: {.ae-card icon="matrix" title="Trip distribution" href="technical/distribution.qmd"}
+Gravity models and iterative proportional fitting.
 :::
 
 :::::
