@@ -1,0 +1,210 @@
+---
+title: "Style guide"
+subtitle: "Brand components and page elements, for review"
+search: false
+---
+
+Every component below is written in plain Quarto Markdown, with its authoring syntax shown under the rendered result.
+Shortcodes and the card filter come from the `aequilibrae` extension in `_extensions/aequilibrae`.
+
+## Typography
+
+```{=html}
+<h1>Heading level 1</h1>
+<h2>Heading level 2</h2>
+<h3>Heading level 3</h3>
+<h4>Heading level 4</h4>
+```
+
+Body text is set in Figtree at a comfortable measure. It describes how a method works, which inputs it expects and what it returns.
+Inline code such as `Project.open()` uses Space Mono, and [links](https://www.aequilibrae.com) use the cobalt ink colour.
+A **bold phrase** and an *italic phrase* are available when a sentence needs them.
+
+- Static traffic assignment with MSA, Frank-Wolfe, CFW and BFW
+- Route choice with the Link Penalisation and BFSLE algorithms
+- Public transport assignment from GTFS feeds
+
+1. Create a project
+2. Build the graphs
+3. Run the assignment
+
+> A block quote carries a short passage from another source.
+
+## Icons
+
+::: {.ae-row}
+{{< icon assignment size=32 >}} {{< icon bike size=32 >}} {{< icon bus size=32 >}} {{< icon car size=32 >}}
+{{< icon ferry size=32 >}} {{< icon intersection size=32 >}} {{< icon matrix size=32 >}} {{< icon network size=32 >}}
+{{< icon rail size=32 >}} {{< icon route size=32 >}} {{< icon timetable size=32 >}} {{< icon tram size=32 >}}
+{{< icon travel-time size=32 >}} {{< icon truck size=32 >}} {{< icon walk size=32 >}} {{< icon zone size=32 >}}
+:::
+
+Icons are read from `assets/icons`, drawn in the current text colour and hidden from screen readers unless a `label` is given.
+
+```markdown
+{{{< icon car >}}}
+{{{< icon car size=32 >}}}
+{{{< icon car label="Car mode" >}}}
+```
+
+## Buttons
+
+::: {.ae-row}
+{{< button "Get started" href="python/index.qmd" kind=primary icon=route >}}
+{{< button "Read the docs" href="technical/index.qmd" kind=secondary >}}
+{{< button "pip install aequilibrae" href="python/index.qmd" kind=accent >}}
+{{< button "API reference" href="python/index.qmd" kind=ghost >}}
+{{< button "Small" href="qgis/index.qmd" kind=secondary size=sm >}}
+:::
+
+Links to `.qmd` files resolve to the rendered pages. Use one accent button per page.
+
+```markdown
+{{{< button "Get started" href="python/index.qmd" kind=primary icon=route >}}}
+{{{< button "Read the docs" href="technical/index.qmd" kind=secondary >}}}
+{{{< button "pip install aequilibrae" href="python/index.qmd" kind=accent >}}}
+{{{< button "API reference" href="python/index.qmd" kind=ghost >}}}
+{{{< button "Small" href="qgis/index.qmd" kind=secondary size=sm >}}}
+```
+
+## Badges
+
+::: {.ae-row}
+{{< badge "Python 3.10+" >}} {{< badge "QGIS plugin" kind=info >}} {{< badge "v2.0.0" kind=accent >}}
+{{< badge "Experimental" kind=warning >}} {{< badge "Deprecated" kind=danger >}}
+:::
+
+```markdown
+{{{< badge "Python 3.10+" >}}}
+{{{< badge "QGIS plugin" kind=info >}}}
+{{{< badge "v2.0.0" kind=accent >}}}
+{{{< badge "Experimental" kind=warning >}}}
+{{{< badge "Deprecated" kind=danger >}}}
+```
+
+## Mode tags
+
+::: {.ae-row}
+{{< mode car active=true >}} {{< mode bus >}} {{< mode rail >}} {{< mode tram >}}
+{{< mode bike >}} {{< mode walk >}} {{< mode freight >}} {{< mode ferry >}}
+:::
+
+```markdown
+{{{< mode car active=true >}}}
+{{{< mode bus >}}}
+{{{< mode freight >}}}
+{{{< mode truck label="Heavy goods" >}}}
+```
+
+## Scale legends
+
+Colours come from the data tokens, so the legends follow the light and dark themes. Put each legend in its own paragraph, with a blank line between legends.
+
+::: {.ae-row}
+{{< legend flow title="Link volume (veh/h)" ticks="0,2k,4k,6k" >}}
+
+{{< legend vc title="Volume / capacity" >}}
+
+{{< legend diff title="Change in volume (veh/h)" ticks="-500,-250,0,250,500" >}}
+:::
+
+{{< legend cat title="Scenarios" ticks="A,B,C,D,E,F,G,H" >}}
+
+```markdown
+{{{< legend flow title="Link volume (veh/h)" ticks="0,2k,4k,6k" >}}}
+{{{< legend vc title="Volume / capacity" >}}}
+{{{< legend diff title="Change in volume (veh/h)" ticks="-500,-250,0,250,500" >}}}
+{{{< legend cat title="Scenarios" ticks="A,B,C,D,E,F,G,H" >}}}
+```
+
+## Cards
+
+:::: {.ae-cards}
+::: {.ae-card icon="assignment" eyebrow="Module" title="Traffic assignment" href="python/index.qmd"}
+Static equilibrium with MSA, Frank-Wolfe, CFW and BFW.
+:::
+
+::: {.ae-card icon="timetable" eyebrow="Module" title="Public transport" href="python/index.qmd"}
+Import GTFS feeds and build transit graphs.
+:::
+
+::: {.ae-card icon="matrix" eyebrow="Module" title="Distribution" href="technical/index.qmd"}
+Gravity models and iterative proportional fitting.
+:::
+::::
+
+The grid has three columns by default and fewer on narrow screens. Add `cols="2"` or `cols="4"` to change it.
+`icon`, `eyebrow` and `href` are optional; without `href` the card is not a link.
+
+:::: {.ae-cards cols="2"}
+::: {.ae-card title="Without icon or link"}
+A card can hold only a title and some text.
+:::
+
+::: {.ae-card icon="network" eyebrow="Guide" title="Build a network" href="qgis/index.qmd"}
+Import a network from OpenStreetMap and review its link types.
+:::
+::::
+
+```markdown
+:::: {.ae-cards}
+::: {.ae-card icon="assignment" eyebrow="Module" title="Traffic assignment" href="python/traffic-assignment.qmd"}
+Static equilibrium with MSA, Frank-Wolfe, CFW and BFW.
+:::
+::: {.ae-card title="Without icon or link"}
+A card can hold only a title and some text.
+:::
+::::
+```
+
+## Callouts
+
+::: {.callout-note}
+## Note
+Link types are stored in the project database; edit them through the network module.
+:::
+
+::: {.callout-tip}
+## Tip
+Run assignment with BFW for faster convergence on large networks.
+:::
+
+::: {.callout-warning}
+## Warning
+Changing the centroid connectors invalidates existing skims.
+:::
+
+::: {.callout-important}
+## Important
+The project database must be closed before another process writes to it.
+:::
+
+::: {.callout-caution}
+## Caution
+Graph.prepare_graph() without centroids is deprecated and will be removed in 2.0.
+:::
+
+## Code
+
+```python
+from aequilibrae import Project
+
+project = Project()
+project.open("/path/to/model")
+project.network.build_graphs()
+
+# Assign the demand matrix
+assignment = TrafficAssignment()
+assignment.set_classes([car_class])
+assignment.set_algorithm("bfw")
+assignment.execute()
+```
+
+## Tables
+
+| Algorithm | Method | Typical use |
+| --- | --- | --- |
+| MSA | Method of successive averages | Baseline and teaching |
+| Frank-Wolfe | Line search on the descent direction | General purpose |
+| CFW | Conjugate Frank-Wolfe | Faster convergence |
+| BFW | Biconjugate Frank-Wolfe | Large networks |
