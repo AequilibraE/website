@@ -1,0 +1,55 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "**/*.qmd"
+  resources:
+    - assets/**
+
+website:
+  title: "AequilibraE"
+  site-url: https://www.aequilibrae.com/latest/
+  repo-url: https://github.com/AequilibraE/aequilibrae
+  search:
+    location: navbar
+    type: overlay
+  page-navigation: true
+  navbar:
+    title: "AequilibraE"
+    left:
+      - text: "Technical documentation"
+        href: technical/index.qmd
+      - text: "Python"
+        href: python/index.qmd
+      - text: "QGIS"
+        href: qgis/index.qmd
+    right:
+      - text: "Professional services"
+        href: https://www.outerloop.io/aequilibrae/
+        target: _blank
+      - icon: github
+        href: https://github.com/AequilibraE/aequilibrae
+        aria-label: GitHub
+  sidebar:
+    - id: technical
+      title: "Technical documentation"
+      contents: technical
+    - id: python
+      title: "Python"
+      contents: python
+    - id: qgis
+      title: "QGIS"
+      contents: qgis
+
+format:
+  html:
+    theme:
+      light: theme/light.scss
+      dark: theme/dark.scss
+    css:
+      - theme/tokens.css
+      - theme/components.css
+      - theme/home.css
+    toc: true
+    code-copy: true
+    link-external-newwindow: true
