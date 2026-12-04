@@ -1,0 +1,12 @@
+<%
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+%>
+<div class="list ae-strip">
+<% for (const item of items) { %>
+<a class="ae-strip__item quarto-post" href="advisory-board.html#<%- slug(item.name) %>">
+<img class="ae-strip__img" src="<%- item.image %>" alt="" loading="lazy" width="64" height="64">
+<span class="ae-strip__name"><%- item.name %></span>
+<span class="ae-strip__affil"><%- item.affiliation %></span>
+</a>
+<% } %>
+</div>
