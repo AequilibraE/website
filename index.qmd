@@ -17,6 +17,7 @@ listing:
 <p class="ae-hero__lede">Networks, assignment, distribution, transit and route choice in one open-source Python package, with a QGIS plugin for working on models in a map.</p>
 
 ::: {.ae-row .ae-hero__actions}
+{{< button "See it live" href="https://geo.outerloop.io/" kind=accent >}}
 {{< button "Python package" href="python/index.qmd" kind=primary >}}
 {{< button "QGIS plugin" href="qgis/index.qmd" kind=outline >}}
 :::
