@@ -3,8 +3,8 @@
   affiliation: Outer Loop Consulting
   image: assets/people/placeholder.svg
   bio: >-
-    Pedro is a transport modeling specialist with more than 20 years of international experience in freight,
-    strategic and activity-based modeling. He created AequilibraE in 2014 and leads its development at Outer Loop
+    Pedro is a transport scientist with more than 20 years of international experience in freight,
+    strategic and activity-based modeling. He is the creator of AequilibraE and leads its development at Outer Loop
     Consulting. He holds a PhD in Transportation Science from the University of California, Irvine.
   links:
     website: https://outerloop.io/about/pedro-camargo/
@@ -43,7 +43,7 @@
     Scott is a senior operations research analyst at the U.S. DOT Volpe Center, with more than 25 years of applying
     technology to transportation operations and safety across all modes. He co-authored the General Modeling Network
     Specification (GMNS) and co-organizes the Zephyr Foundation's learning sessions. He holds a PhD in Transportation
-    Systems from MIT.
+    Systems from MIT, and was an early adopter of AequilibraE.
   links:
     linkedin: https://www.linkedin.com/in/scottsmithtr
 
@@ -77,7 +77,7 @@
   image: assets/people/placeholder.svg
   bio: >-
     Arthur is a mobility and innovation engineer at Egis in Toulouse, where he works on transport modeling and
-    open-source tools for urban mobility. He also teaches at INSA Toulouse and contributes to QAequilibraE.
+    open-source tools for urban mobility. He also teaches at INSA Toulouse and was an early adopter and champion of AequilibraE.
   links:
     linkedin: https://www.linkedin.com/in/artev
     github: https://github.com/Art-Ev
@@ -87,7 +87,31 @@
   affiliation: WSP
   image: assets/people/placeholder.svg
   bio: >-
-    Andrea is a Principal Transport Modeller at WSP in Melbourne. He studied at the University of Rome Tor Vergata
-    and has worked in Australia since 2012. He has presented on VITM2, Victoria's new activity-based model.
+    Andrea is a Principal Transport Modeller at WSP in Melbourne. Andrea has extensive experience in transport modeling and 
+    has contributed to the development and application of numerous modelling frameworks within different modelling packages.  
+    He has also been an early adopter and champion of AequilibraE
   links:
     linkedin: https://www.linkedin.com/in/andrea-colaiacomo-83720723
+
+- name: Jamie Cook
+  role: Director
+  affiliation: Outer Loop Consulting
+  image: assets/people/placeholder.svg
+  bio: >-
+    Jamie leads the software practice at Outer Loop Consulting and is responsible for the professional services that
+    support AequilibraE users.
+  links:
+    website: https://outerloop.io/about/jamie-cook/
+    linkedin: https://www.linkedin.com/in/jamie-cook-91848b
+    github: https://github.com/jamiecook
+
+- name: Jake Moss
+  role: Software Developer
+  affiliation: Outer Loop Consulting
+  image: assets/people/placeholder.svg
+  bio: Jake is a software developer specilizing in high-performance computing, and has been the main developer of AequilibraE for several years,
+       having brought significant improvements to its performance and capabilities.
+  links:
+    website: https://outerloop.io/about/jake-moss/
+    linkedin: https://www.linkedin.com/in/jake-m-40b415236
+    github: https://github.com/Jake-Moss
