@@ -1,0 +1,8 @@
+---
+title: "Congested assignment"
+description: "Run a user-equilibrium assignment and map volume-to-capacity ratios."
+categories: [Traffic assignment]
+image: ../../../assets/illustrations/congestion-map.svg
+---
+
+Placeholder: real example arrives with the Python docs conversion.
