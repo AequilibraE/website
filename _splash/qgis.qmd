@@ -1,0 +1,95 @@
+---
+pagetitle: "QGIS"
+description: "QAequilibraE, the AequilibraE plugin for QGIS: install it and build, run and map transportation models."
+page-layout: custom
+---
+
+::: {.ae-home}
+
+<section class="ae-hero" aria-labelledby="hero-title">
+<div class="ae-wrap ae-hero__grid">
+<div class="ae-hero__text">
+<p class="ae-eyebrow">QGIS plugin</p>
+<h1 id="hero-title">Transport modeling, on the map</h1>
+<p class="ae-hero__lede">QAequilibraE puts AequilibraE inside QGIS. Build and edit networks, assign traffic and transit, and see the results on the map, without writing a line of code.</p>
+
+::: {.ae-row .ae-hero__actions}
+{{< button "Get started" href="getting_started.qmd" kind=primary >}}
+{{< button "QGIS plugin repository" href="https://plugins.qgis.org/plugins/qaequilibrae/" kind=outline >}}
+:::
+
+</div>
+<img class="ae-hero__art" src="../assets/illustrations/flow-map-graphite.svg" width="640" height="360" alt="">
+</div>
+</section>
+
+<section class="ae-section" aria-labelledby="install-title">
+<div class="ae-wrap">
+<p class="ae-eyebrow">Install</p>
+<h2 id="install-title">Up and running in three steps</h2>
+
+::: {.ae-steps}
+1. In QGIS, open **Plugins › Manage and Install Plugins**.
+2. Search the *All* tab for **QAequilibraE** and install it.
+3. Say **yes** when the plugin offers to download its dependencies.
+:::
+
+On macOS, install the build tools first: [macOS installation](macos_installation.qmd). Want the development version? [Add our plugin repository](getting_started.qmd#plugin_repository).
+
+</div>
+</section>
+
+<section class="ae-section ae-section--modules" aria-labelledby="docs-title">
+<div class="ae-wrap">
+<p class="ae-eyebrow">Documentation</p>
+<h2 id="docs-title">Learn the plugin</h2>
+
+::::: {.ae-cards cols="4"}
+::: {.ae-card eyebrow="Start" title="Getting started" href="getting_started.qmd"}
+Install the plugin and its dependencies.
+:::
+
+::: {.ae-card eyebrow="Model" title="Menus in detail" href="menus_in_detail.qmd"}
+Every menu, from project tools to assignment and mapping.
+:::
+
+::: {.ae-card eyebrow="Automate" title="Processing tools" href="processing_provider.qmd"}
+AequilibraE in the QGIS Processing Toolbox and the model designer.
+:::
+
+::: {.ae-card eyebrow="Help" title="FAQs" href="faqs.qmd"}
+Answers to the questions we hear most.
+:::
+
+:::::
+
+::: {.ae-row}
+[Contributing](development/softwaredevelopment.qmd){.ae-more}
+[Translations](development/i18n.qmd){.ae-more}
+[Support and sponsors](development/support.qmd){.ae-more}
+[Cite us](development/citation.qmd){.ae-more}
+:::
+
+</div>
+</section>
+
+<section class="ae-section ae-section--last" aria-labelledby="more-title">
+<div class="ae-wrap">
+<p class="ae-eyebrow">Keep going</p>
+<h2 id="more-title">Beyond the plugin</h2>
+
+::::: {.ae-cards cols="2"}
+::: {.ae-card eyebrow="Reference" title="How it works" href="../technical/index.qmd"}
+The data model and the algorithms behind every menu.
+:::
+
+::: {.ae-card eyebrow="Package" title="Ready to script it?" href="../python/index.qmd"}
+The same models, in Python.
+:::
+
+:::::
+
+</div>
+</section>
+
+:::

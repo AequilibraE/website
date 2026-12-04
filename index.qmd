@@ -17,10 +17,8 @@ listing:
 <p class="ae-hero__lede">Networks, assignment, distribution, transit and route choice in one open-source Python package, with a QGIS plugin for working on models in a map.</p>
 
 ::: {.ae-row .ae-hero__actions}
-<button class="ae-btn ae-btn--accent ae-install" type="button" data-copy="pip install aequilibrae" title="Copy to clipboard"><span class="ae-install__cmd">pip install aequilibrae</span><span class="ae-install__done" aria-hidden="true">Copied</span><svg class="ae-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg></button>
-{{< button "Get started" href="python/index.qmd" kind=primary >}}
+{{< button "Python package" href="python/index.qmd" kind=primary >}}
 {{< button "QGIS plugin" href="qgis/index.qmd" kind=outline >}}
-<span class="visually-hidden" role="status"></span>
 :::
 
 </div>
@@ -134,20 +132,3 @@ Gravity models and iterative proportional fitting.
 </section>
 
 :::
-
-```{=html}
-<script>
-document.querySelectorAll("[data-copy]").forEach((button) => {
-  const status = document.querySelector(".ae-hero__actions [role=status]");
-  button.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(button.dataset.copy);
-    button.classList.add("is-copied");
-    status.textContent = "Copied to clipboard";
-    setTimeout(() => {
-      button.classList.remove("is-copied");
-      status.textContent = "";
-    }, 1800);
-  });
-});
-</script>
-```

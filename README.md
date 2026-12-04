@@ -14,7 +14,7 @@ quarto preview   # or quarto render, to _site/
 ```
 
 It needs Python with PyYAML. It replaces `technical/`, `python/` and `qgis/` with the checkouts' `docs/technical/`,
-`docs/python/` and `docs/qgis/`, and writes `_sidebar-aequilibrae.yml`, `_sidebar-qgis.yml`, `objects.json` (the API
+`docs/python/` and `docs/qgis/`, replaces each section's `index.qmd` with its splash page from `_splash/`, and writes `_sidebar-aequilibrae.yml`, `_sidebar-qgis.yml`, `objects.json` (the API
 inventory for interlinks) and `_channel.yml` (all gitignored). Channel options: `--site-url`, `--label` (text of the
 navbar version menu) and `--analytics`.
 

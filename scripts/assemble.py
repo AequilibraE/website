@@ -13,9 +13,10 @@ def write_yaml(path, data):
 
 
 def copy_section(docs, folder, repo):
-    """Copy a docs folder of a product repo and point its edit links at that repo."""
+    """Copy a docs folder of a product repo, with the section splash page of this repo as its index."""
     shutil.rmtree(ROOT / folder, ignore_errors=True)
     shutil.copytree(docs / folder, ROOT / folder)
+    shutil.copy(ROOT / "_splash" / f"{folder}.qmd", ROOT / folder / "index.qmd")
     metadata = ROOT / folder / "_metadata.yml"
     data = yaml.safe_load(metadata.read_text(encoding="utf-8")) if metadata.exists() else {}
     data["ae-source"] = {"repo": repo, "branch": "develop", "root": "docs"}

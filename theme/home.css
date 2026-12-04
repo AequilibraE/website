@@ -1,4 +1,4 @@
-/* Homepage only: every rule is scoped to .ae-home or to a body that contains it. */
+/* Homepage and section splash pages: every rule is scoped to .ae-home or to a body that contains it. */
 
 /* Navbar joins the hero into one graphite band: the hero starts under the fixed navbar */
 body.nav-fixed:has(.ae-home) { padding-top: 0 !important; } /* Quarto sets the padding inline from the navbar height */
@@ -84,7 +84,22 @@ body.quarto-dark .ae-services::before { filter: invert(1); opacity: .5; }
 .ae-services p:not(.ae-eyebrow) { color: var(--ink-muted); font-size: 17px; line-height: 28px; }
 .ae-services__action { margin-top: 28px; }
 
+/* Section splash pages */
+.ae-hero__note { margin-top: 20px !important; font-size: 14px; line-height: 22px; color: var(--graphite-25); }
+.ae-hero__note a { color: var(--on-graphite); }
+@media (min-width: 901px) { .ae-hero__grid:has(.ae-hero__code) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; } }
+.ae-hero__code { position: relative; z-index: 1; min-width: 0; }
+.ae-hero__code .code-with-filename, .ae-hero__code > div.sourceCode { margin: 0; border-radius: var(--radius-md); box-shadow: var(--shadow-3); overflow: hidden; }
+.ae-hero__code pre { font-size: 13px; line-height: 20px; }
+.ae-section--last { padding-bottom: 96px; }
+.ae-section--modules + .ae-section--last { padding-top: 0; }
+.ae-section > .ae-wrap > p:not(.ae-eyebrow) { max-width: 40em; color: var(--ink-muted); font-size: 17px; line-height: 28px; }
+.ae-steps ol { counter-reset: step; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin: 0 0 32px; padding: 0; }
+.ae-steps li { counter-increment: step; margin: 0; padding: var(--space-6); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); font-size: 17px; line-height: 26px; }
+.ae-steps li::before { content: counter(step); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 16px; border-radius: 50%; background: var(--cobalt-soft); color: var(--cobalt-ink); font: 600 16px/1 var(--font-mono); }
+
 @media (max-width: 900px) {
+  .ae-steps ol { grid-template-columns: 1fr; }
   .ae-hero { padding: 112px 0 64px; }
   .ae-hero__grid { grid-template-columns: 1fr; gap: 32px; }
   .ae-hero__art { position: static; width: 100vw; height: auto; max-width: none; margin: 0 calc(50% - 50vw) -64px; mask-image: linear-gradient(to bottom, transparent, #000 45%); }
