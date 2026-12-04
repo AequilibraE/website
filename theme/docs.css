@@ -10,7 +10,8 @@
 .ae-crumbs .breadcrumb-item + .breadcrumb-item::before { content: "\203A"; padding: 0 var(--space-2); color: var(--ink-muted); }
 .ae-crumbs a { color: var(--cobalt-ink); text-decoration: none; }
 .ae-crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.ae-crumbs .breadcrumb-item:last-child { color: var(--ink-muted); }
+.ae-crumbs .breadcrumb-item:last-child, .ae-crumbs .breadcrumb-item:last-child a { color: var(--ink-muted); pointer-events: none; }
+.quarto-title-breadcrumbs { display: none !important; }
 
 /* Related links: generic box for "In practice", "Used in this example", "Examples using X" */
 .ae-related { margin: var(--space-8) 0; padding: var(--space-4) var(--space-6); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-1); }
