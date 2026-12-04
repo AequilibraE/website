@@ -1,0 +1,15 @@
+---
+title: "Advisory board"
+page-layout: full
+toc: false
+listing:
+  - id: advisory-board
+    contents: advisory-board.yml
+    template: _templates/advisory-card.ejs
+---
+
+<!-- Lead text for the user to confirm -->
+The advisory board brings together practitioners and researchers who guide the direction and priorities of AequilibraE.
+
+::: {#advisory-board}
+:::

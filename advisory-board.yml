@@ -1,0 +1,54 @@
+- name: Advisory board member 1
+  role: Role
+  affiliation: Organisation
+  image: assets/people/placeholder.svg
+  bio: A short biography will appear here.
+  links:
+    website: https://example.org
+    linkedin: https://example.org
+    github: https://example.org
+
+- name: Advisory board member 2
+  role: Role
+  affiliation: Organisation
+  image: assets/people/placeholder.svg
+  bio: A short biography will appear here.
+  links:
+    scholar: https://example.org
+    orcid: https://example.org
+
+- name: Advisory board member 3
+  role: Role
+  affiliation: Organisation
+  image: assets/people/placeholder.svg
+  bio: A short biography will appear here.
+  links:
+    website: https://example.org
+    bluesky: https://example.org
+    mastodon: https://example.org
+
+- name: Advisory board member 4
+  role: Role
+  affiliation: Organisation
+  image: assets/people/placeholder.svg
+  bio: A short biography will appear here.
+  links:
+    linkedin: https://example.org
+    x: https://example.org
+
+- name: Advisory board member 5
+  role: Role
+  affiliation: Organisation
+  image: assets/people/placeholder.svg
+  bio: A short biography will appear here.
+  links:
+    github: https://example.org
+    scholar: https://example.org
+    orcid: https://example.org
+    website: https://example.org
+
+- name: Advisory board member 6
+  role: Role
+  affiliation: Organisation
+  image: assets/people/placeholder.svg
+  bio: A short biography will appear here.
