@@ -1,54 +1,93 @@
-- name: Advisory board member 1
-  role: Role
-  affiliation: Organisation
+- name: Pedro Camargo
+  role: Chair · Managing Director
+  affiliation: Outer Loop Consulting
   image: assets/people/placeholder.svg
-  bio: A short biography will appear here.
+  bio: >-
+    Pedro is a transport modeling specialist with more than 20 years of international experience in freight,
+    strategic and activity-based modeling. He created AequilibraE in 2014 and leads its development at Outer Loop
+    Consulting. He holds a PhD in Transportation Science from the University of California, Irvine.
   links:
-    website: https://example.org
-    linkedin: https://example.org
-    github: https://example.org
+    website: https://outerloop.io/about/pedro-camargo/
+    linkedin: https://www.linkedin.com/in/pedrocamargo
+    github: https://github.com/pedrocamargo
+    scholar: https://scholar.google.com/citations?user=6GE0D_gAAAAJ
 
-- name: Advisory board member 2
-  role: Role
-  affiliation: Organisation
+- name: Klaus Noekel
+  role: Consultant
   image: assets/people/placeholder.svg
-  bio: A short biography will appear here.
+  bio: >-
+    Klaus spent much of his career at PTV Group, as Vice President of Product Management and Software Development and
+    later as Head of Innovation. His research covers traffic assignment and public transport modeling, and he
+    co-edited the Springer volume Modelling Public Transport Passenger Flows in the Era of Intelligent Transport
+    Systems.
   links:
-    scholar: https://example.org
-    orcid: https://example.org
+    linkedin: https://www.linkedin.com/in/klaus-noekel-b8a25925
+    scholar: https://scholar.google.com/citations?user=SJMYHYwAAAAJ
 
-- name: Advisory board member 3
-  role: Role
-  affiliation: Organisation
+- name: Eric Miller
+  role: Professor
+  affiliation: University of Toronto
   image: assets/people/placeholder.svg
-  bio: A short biography will appear here.
+  bio: >-
+    Eric is a Professor of Civil and Mineral Engineering at the University of Toronto and research director of its
+    Data Management Group and Travel Modelling Group. He developed GTAModel, the travel demand model of the Greater
+    Toronto Area, built on the TASHA activity-based and ILUTE land use microsimulation models. He is a past chair of
+    the International Association for Travel Behaviour Research, which gave him its Lifetime Achievement Award in 2018.
   links:
-    website: https://example.org
-    bluesky: https://example.org
-    mastodon: https://example.org
+    website: https://uttri.utoronto.ca/people/eric-j-miller/
 
-- name: Advisory board member 4
-  role: Role
-  affiliation: Organisation
+- name: Scott Smith
+  role: Researcher
   image: assets/people/placeholder.svg
-  bio: A short biography will appear here.
+  bio: >-
+    Scott is a senior operations research analyst at the U.S. DOT Volpe Center, with more than 25 years of applying
+    technology to transportation operations and safety across all modes. He co-authored the General Modeling Network
+    Specification (GMNS) and co-organizes the Zephyr Foundation's learning sessions. He holds a PhD in Transportation
+    Systems from MIT.
   links:
-    linkedin: https://example.org
-    x: https://example.org
+    linkedin: https://www.linkedin.com/in/scottsmithtr
 
-- name: Advisory board member 5
-  role: Role
-  affiliation: Organisation
+- name: Tom van Vuren
+  role: Consultant
   image: assets/people/placeholder.svg
-  bio: A short biography will appear here.
+  bio: >-
+    Tom is a Chartered Transport Planning Professional and a founding partner of Tessera Advisory. He has advised
+    local, regional and national governments on data, modeling and demand forecasting strategies, producing tools
+    that have supported billions of dollars of funding decisions.
   links:
-    github: https://example.org
-    scholar: https://example.org
-    orcid: https://example.org
-    website: https://example.org
+    website: https://www.tesseraadvisory.co.uk/our-team/
+    linkedin: https://www.linkedin.com/in/tom-van-vuren
 
-- name: Advisory board member 6
-  role: Role
-  affiliation: Organisation
+- name: Ben Stabler
+  role: Consultant
+  affiliation: DKS Associates
   image: assets/people/placeholder.svg
-  bio: A short biography will appear here.
+  bio: >-
+    Ben is a Vice President at DKS Associates, where he leads the modeling and analytics practice and the firm's
+    practice development. He has more than 25 years of experience in transportation planning, modeling and data, in
+    both project and product management, and takes part in the Zephyr Foundation's work on transport network data
+    standards.
+  links:
+    linkedin: https://www.linkedin.com/in/benjamin-stabler
+    github: https://github.com/bstabler
+
+- name: Arthur Evrard
+  role: Consultant
+  affiliation: Egis
+  image: assets/people/placeholder.svg
+  bio: >-
+    Arthur is a mobility and innovation engineer at Egis in Toulouse, where he works on transport modeling and
+    open-source tools for urban mobility. He also teaches at INSA Toulouse and contributes to QAequilibraE.
+  links:
+    linkedin: https://www.linkedin.com/in/artev
+    github: https://github.com/Art-Ev
+
+- name: Andrea Colaiacomo
+  role: Consultant
+  affiliation: WSP
+  image: assets/people/placeholder.svg
+  bio: >-
+    Andrea is a Principal Transport Modeller at WSP in Melbourne. He studied at the University of Rome Tor Vergata
+    and has worked in Australia since 2012. He has presented on VITM2, Victoria's new activity-based model.
+  links:
+    linkedin: https://www.linkedin.com/in/andrea-colaiacomo-83720723
