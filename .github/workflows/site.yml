@@ -1,141 +1,42 @@
 name: Site
 
-# Builds the website and deploys it to S3 + CloudFront, one target per channel or preview.
-# repository_dispatch payloads are documented in README.md ("Connecting a product repo").
+# Builds the website from the AequilibraE and QAequilibraE branches below and publishes it to GitHub Pages.
+# Pull requests are built but not published.
 
 on:
   push:
-    branches: [main]
+    branches: [main, pedro/initial_website]
   pull_request:
-    types: [opened, synchronize, reopened, closed]
   repository_dispatch:
-    types: [product-develop, product-release, product-preview, product-preview-closed]
   workflow_dispatch:
-    inputs:
-      channel:
-        description: Channel to rebuild
-        type: choice
-        options: [both, develop, latest]
-        default: both
+
+env:
+  AEQUILIBRAE_REF: pedro/documentation
+  QAEQUILIBRAE_REF: pedro/documentation
+  SITE_URL: https://aequilibrae.github.io/website/
 
 permissions:
   contents: read
 
 jobs:
-  # Works out what to build (a JSON list of targets) and what preview folder to remove.
-  plan:
-    runs-on: ubuntu-latest
-    outputs:
-      targets: ${{ steps.plan.outputs.targets }}
-      cleanup: ${{ steps.plan.outputs.cleanup }}
-    steps:
-      - id: plan
-        env:
-          EVENT: ${{ github.event_name }}
-          ACTION: ${{ github.event.action }}
-          CHANNEL: ${{ inputs.channel }}
-          PR: ${{ github.event.number }}
-          FORK: ${{ github.event.pull_request.head.repo.fork }}
-          P_REPO: ${{ github.event.client_payload.repo }}
-          P_REF: ${{ github.event.client_payload.ref }}
-          P_PR: ${{ github.event.client_payload.pr }}
-          GH_TOKEN: ${{ github.token }}
-          # Unset means next/ (until cutover). Set it to "/" at cutover: GitHub cannot tell an empty variable from an unset one.
-          DEPLOY_PREFIX: ${{ vars.DEPLOY_PREFIX }}
-        run: |
-          set -euo pipefail
-          prefix="${DEPLOY_PREFIX:-next/}"
-          if [ "$prefix" = "/" ]; then prefix=""; else prefix="${prefix%/}/"; fi
-
-          targets=()
-          cleanup=""
-          # add PATH AEQ_REF QAE_REF LABEL ANALYTICS(true|false) DEPLOY(true|false)
-          add() {
-            local args=""
-            if [ "$5" = true ]; then args="--analytics"; fi
-            targets+=("$(jq -nc --arg path "$1" --arg dest "$prefix$1" --arg aeq "$2" --arg qae "$3" --arg label "$4"               --arg args "$args" --argjson deploy "$6"               '{path: $path, dest: $dest, url: ("https://www.aequilibrae.com/" + $dest), aeq_ref: $aeq, qae_ref: $qae, label: $label, args: $args, deploy: $deploy}')")
-          }
-          develop() { add develop/ develop develop develop true true; }
-          # latest/ pairs the latest aequilibrae release (or the tag being released) with qaequilibrae main
-          latest() {
-            local tag="${1:-$(gh api repos/AequilibraE/aequilibrae/releases/latest --jq .tag_name)}"
-            add latest/ "$tag" main latest true true
-          }
-
-          case "$EVENT" in
-            push)
-              develop; latest ;;
-            workflow_dispatch)
-              case "$CHANNEL" in
-                develop) develop ;;
-                latest) latest ;;
-                *) develop; latest ;;
-              esac ;;
-            pull_request)
-              deploy=true
-              if [ "$FORK" = true ]; then deploy=false; fi
-              if [ "$ACTION" != closed ]; then
-                add "dev/website-$PR/" develop develop preview false "$deploy"
-              elif [ "$deploy" = true ]; then
-                cleanup="dev/website-$PR/"
-              fi ;;
-            repository_dispatch)
-              case "$ACTION" in
-                product-develop) develop ;;
-                product-release)
-                  if [ "$P_REPO" = aequilibrae ]; then
-                    if ! [[ "$P_REF" =~ ^v[0-9][0-9A-Za-z.]*$ ]]; then
-                      echo "Unsupported release tag: '$P_REF'" >&2; exit 1
-                    fi
-                    # Each aequilibrae release also gets a frozen snapshot at v/<version>/
-                    latest "$P_REF"
-                    add "v/${P_REF#v}/" "$P_REF" main "${P_REF#v}" true true
-                  else
-                    latest
-                  fi ;;
-                product-preview | product-preview-closed)
-                  if ! [[ "$P_REPO" =~ ^q?aequilibrae$ ]] || ! [[ "$P_PR" =~ ^[0-9]+$ ]]; then
-                    echo "Unsupported repo or PR number: '$P_REPO' '$P_PR'" >&2; exit 1
-                  fi
-                  if [ "$ACTION" = product-preview-closed ]; then
-                    cleanup="dev/$P_REPO-$P_PR/"
-                  elif [ "$P_REPO" = aequilibrae ]; then
-                    add "dev/$P_REPO-$P_PR/" "$P_REF" develop preview false true
-                  else
-                    add "dev/$P_REPO-$P_PR/" develop "$P_REF" preview false true
-                  fi ;;
-              esac ;;
-          esac
-
-          echo "targets=$(printf '%s\n' "${targets[@]}" | jq -sc .)" >> "$GITHUB_OUTPUT"
-          echo "cleanup=${cleanup:+$prefix$cleanup}" >> "$GITHUB_OUTPUT"
-
   build:
-    needs: plan
-    if: needs.plan.outputs.targets != '[]'
     runs-on: ubuntu-latest
-    name: build ${{ matrix.target.dest }}
-    strategy:
-      fail-fast: false
-      matrix:
-        target: ${{ fromJSON(needs.plan.outputs.targets) }}
-    # One deploy at a time per target. A running deploy is never interrupted; only the newest queued one waits.
     concurrency:
-      group: deploy-${{ matrix.target.dest }}
-      cancel-in-progress: false
+      group: build-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/checkout@v7
         with:
           repository: AequilibraE/qaequilibrae
-          ref: ${{ matrix.target.qae_ref }}
+          ref: ${{ env.QAEQUILIBRAE_REF }}
           path: _sources/qaequilibrae
 
       - uses: actions/checkout@v7
         with:
           repository: AequilibraE/aequilibrae
-          ref: ${{ matrix.target.aeq_ref }}
+          ref: ${{ env.AEQUILIBRAE_REF }}
           path: _sources/aequilibrae
 
       - uses: astral-sh/setup-uv@v10.0.1
@@ -162,46 +63,28 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
 
       - name: Build
-        env:
-          SITE_URL: ${{ matrix.target.url }}
-          LABEL: ${{ matrix.target.label }}
-          ARGS: ${{ matrix.target.args }}
         run: |
-          python scripts/assemble.py --aequilibrae _sources/aequilibrae --qaequilibrae _sources/qaequilibrae             --site-url "$SITE_URL" --label "$LABEL" $ARGS
+          python scripts/assemble.py --aequilibrae _sources/aequilibrae --qaequilibrae _sources/qaequilibrae \
+            --site-url "$SITE_URL" --label develop
           quarto render
 
-      # Fork PRs have no secrets: they are built but not deployed.
-      - name: Deploy
-        if: matrix.target.deploy
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: us-east-1
-          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
-          CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
-          DEST: ${{ matrix.target.dest }}
-        run: |
-          # The QGIS plugin repository files are published by qaequilibrae and must survive every deploy.
-          aws s3 sync _site "s3://$AWS_S3_BUCKET/$DEST" --delete --acl public-read \
-            --exclude 'qgis/_static/*' --exclude 'qgis/version_history/*'
-          aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/${DEST}*"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
 
-  # Removes a preview folder when its PR is closed.
-  cleanup:
-    needs: plan
-    if: needs.plan.outputs.cleanup != ''
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     concurrency:
-      group: deploy-${{ needs.plan.outputs.cleanup }}
+      group: pages
       cancel-in-progress: false
     steps:
-      - env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: us-east-1
-          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
-          CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
-          DEST: ${{ needs.plan.outputs.cleanup }}
-        run: |
-          aws s3 rm "s3://$AWS_S3_BUCKET/$DEST" --recursive
-          aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/${DEST}*"
+      - id: deployment
+        uses: actions/deploy-pages@v5
