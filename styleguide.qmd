@@ -157,6 +157,38 @@ A card can hold only a title and some text.
 ::::
 ```
 
+## Related links
+
+::: {.ae-related title="In practice"}
+- [Python: Traffic assignment](python/traffic-assignment.qmd)
+- [QGIS: Traffic assignment menu](qgis/index.qmd)
+:::
+
+A raised box with an eyebrow title and a compact list of links. The title is free text, so the same box serves
+"In practice" on technical pages, "Used in this example" on examples and "Examples using X" on API pages.
+
+```markdown
+::: {.ae-related title="In practice"}
+- [Python: Traffic assignment](python/traffic-assignment.qmd)
+- [QGIS: Traffic assignment menu](qgis/index.qmd)
+:::
+```
+
+## Breadcrumbs and page actions
+
+Pages in a sidebar show "Section › Page" above the title (Quarto's `bread-crumbs` option, restyled).
+"Edit this page" and "Report an issue" sit under the table of contents, or at the bottom of a page without one.
+They point at the repository the page comes from, set by the `ae-source` metadata key: `repo`, `branch` and `root`,
+the folder of the source repository that maps to the website root. The default is in `_quarto.yml`; a section copied
+from another repository sets its own in a `_metadata.yml` next to its pages.
+
+```yaml
+ae-source:
+  repo: AequilibraE/qaequilibrae
+  branch: develop
+  root: docs
+```
+
 ## Callouts
 
 ::: {.callout-note}
