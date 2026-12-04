@@ -7,3 +7,5 @@ contributes:
     - ae.lua
   filters:
     - cards.lua
+    - related.lua
+    - page-actions.lua

@@ -12,6 +12,7 @@ website:
   site-url: https://www.aequilibrae.com/latest/
   repo-url: https://github.com/AequilibraE/aequilibrae
   page-navigation: true
+  bread-crumbs: true
   navbar:
     title: "AequilibraE"
     search: true
@@ -102,6 +103,11 @@ website:
       - text: "Licence"
         href: https://github.com/AequilibraE/aequilibrae/blob/develop/LICENSE.TXT
 
+ae-source:
+  repo: AequilibraE/website
+  branch: main
+  root: ""
+
 filters:
   - aequilibrae
 
@@ -115,6 +121,7 @@ format:
       - theme/components.css
       - theme/home.css
       - theme/advisory.css
+      - theme/docs.css
     respect-user-color-scheme: true
     highlight-style:
       light: theme/highlight-light.theme
