@@ -43,7 +43,7 @@ Install the package, work through the examples and look up the API reference.
 :::
 
 ::: {.ae-card eyebrow="Plugin" title="QGIS" href="qgis/index.qmd"}
-The QAequilibrae plugin: build, edit and run models in a map.
+The QAequilibraE plugin: build, edit and run models in a map.
 :::
 
 :::::
