@@ -1,0 +1,5 @@
+---
+title: "The AequilibraE project"
+---
+
+Creating and opening a project, its folder structure, and working with its databases, scenarios and parameters from Python.

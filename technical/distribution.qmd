@@ -1,0 +1,5 @@
+---
+title: "Trip distribution"
+---
+
+Gravity models, their calibration and application, and iterative proportional fitting (IPF), with the benchmark validation of the IPF procedure.

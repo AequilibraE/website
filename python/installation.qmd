@@ -1,0 +1,5 @@
+---
+title: "Installation"
+---
+
+How to install the AequilibraE package, the supported Python versions and platforms, and how to check the installation.

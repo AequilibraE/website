@@ -1,0 +1,5 @@
+---
+title: "Frequently asked questions"
+---
+
+Answers to common installation and usage problems with the plugin.

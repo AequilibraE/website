@@ -1,0 +1,5 @@
+---
+title: "Traffic assignment"
+---
+
+The static traffic assignment algorithms, the volume-delay functions, the convergence measures, and the validation of the results against reference solutions.

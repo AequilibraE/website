@@ -1,0 +1,5 @@
+---
+title: "Path computation"
+---
+
+Shortest-path algorithms and skim matrices: what is computed, how the network graph is used, and how paths and skims are reported.

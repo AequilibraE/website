@@ -1,0 +1,5 @@
+---
+title: "Processing provider"
+---
+
+The AequilibraE algorithms available in the QGIS Processing Toolbox, for use in the graphical modeller and in scripts.
