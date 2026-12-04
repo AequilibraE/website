@@ -6,6 +6,10 @@ project:
   resources:
     - assets/**
 
+metadata-files:
+  - _sidebar-qgis.yml
+  - _channel.yml
+
 website:
   title: "AequilibraE"
   description: "Documentation for AequilibraE, an open-source package for transportation modeling, available as a Python package and as a QGIS plugin."
@@ -28,7 +32,7 @@ website:
       - text: 'Professional services <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'
         href: https://www.outerloop.io/aequilibrae/
         target: _blank
-      - text: "latest"
+      - text: "{{< meta ae-label >}}"
         menu:
           - text: "Latest release"
             href: https://www.aequilibrae.com/latest/
@@ -80,16 +84,6 @@ website:
             - python/examples/index.qmd
             - python/api/index.qmd
         - python/development.qmd
-    - id: qgis
-      title: "QGIS"
-      contents:
-        - text: "Overview"
-          href: qgis/index.qmd
-        - qgis/installation.qmd
-        - qgis/getting-started.qmd
-        - qgis/menus.qmd
-        - qgis/processing.qmd
-        - qgis/faq.qmd
   page-footer:
     left: "© 2026 AequilibraE developers · a product of [Outer Loop Consulting](https://www.outerloop.io)"
     right:

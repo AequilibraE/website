@@ -1,5 +1,0 @@
----
-title: "QAequilibraE for QGIS"
----
-
-QAequilibraE is the QGIS plugin for AequilibraE. It brings project management, network editing, path computation, assignment and the other AequilibraE procedures into QGIS.
