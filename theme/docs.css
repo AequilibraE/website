@@ -1,4 +1,18 @@
-/* Docs pages: breadcrumbs, related-links box, page actions */
+/* Docs pages: column widths, breadcrumbs, related-links box, page actions */
+
+/* Quarto's docked grid with side columns that grow with the window: the widths of a 375px sidebar and a 250px margin
+   up to 1440px, those of _quarto.yml (450px and 325px) from 1920px, so the body keeps the space on mid-size screens.
+   The body reaches 1.5 times its former 869px on wide screens. */
+@media (min-width: 992px) {
+  body.docked .page-columns {
+    --ae-grow: clamp(0px, 100vw - 1440px, 480px);
+    grid-template-columns: [screen-start] 1.5em [screen-start-inset page-start] minmax(75px, calc(150px + var(--ae-grow) / 16))
+      [page-start-inset] calc(75px + var(--ae-grow) / 32) [body-start-outset] calc(75px + var(--ae-grow) / 32)
+      [body-start] 1.5em [body-content-start] minmax(500px, calc(1355px - 3em)) [body-content-end] 1.5em
+      [body-end] calc(50px + var(--ae-grow) / 32) [body-end-outset] minmax(50px, calc(100px + var(--ae-grow) / 16))
+      [page-end-inset] calc(50px + var(--ae-grow) / 32) [page-end] 5fr [screen-end-inset] 1.5em [screen-end];
+  }
+}
 
 /* Breadcrumbs: Quarto's own bar serves mobile; desktop gets a copy above the title (page-actions.js) */
 .ae-crumbs { display: none; }
