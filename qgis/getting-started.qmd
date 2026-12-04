@@ -1,5 +1,0 @@
----
-title: "Getting started"
----
-
-First steps once the plugin is installed: creating the Sioux Falls example project and finding your way around the AequilibraE menu.

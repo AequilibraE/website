@@ -3,3 +3,7 @@
 *.quarto_ipynb
 
 **/*.quarto_ipynb
+
+/qgis/
+/_sidebar-qgis.yml
+/_channel.yml

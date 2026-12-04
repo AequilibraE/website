@@ -1,5 +1,0 @@
----
-title: "Menus in detail"
----
-
-A guide to each entry of the AequilibraE menu, from project and network editing to model building, trip distribution, route choice, traffic assignment and transit.
