@@ -8,8 +8,25 @@ listing:
     template: _templates/advisory-card.ejs
 ---
 
-<!-- Lead text for the user to confirm -->
-The advisory board brings together practitioners and researchers who guide the direction and priorities of AequilibraE.
+The advisory board brings together consultants, academics, researchers, and software professionals to guide
+the direction of AequilibraE.
+
+## What the board does
+
+- **Roadmap:** reviews the development roadmap and helps decide which features come first.
+- **Practice:** brings in the needs of the agencies, consultancies and researchers who build models with AequilibraE.
+- **Community:** advises on outreach, training and documentation, to grow the community of users and contributors.
+- **Funding:** advises on sponsorship and funding for maintenance and new features.
+
+## How it works
+
+The current board composition reflects a diverse set of expertise and perspectives, and consists of professionals
+who are committed to the principles of open and rigorous science applied to transportation modeling.
+The board meets three times a year, with the first meeting scheduled to to happen in the first quarter of 2027.
+
+If you believe you or someone you know belongs on this board, please contact Pedro Camargo, the board chair at pedro@outerloop.io.
+
+## Members
 
 ::: {#advisory-board}
 :::
