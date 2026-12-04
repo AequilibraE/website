@@ -115,6 +115,7 @@ format:
       - theme/components.css
       - theme/home.css
       - theme/advisory.css
+      - theme/gallery.css
     respect-user-color-scheme: true
     highlight-style:
       light: theme/highlight-light.theme
