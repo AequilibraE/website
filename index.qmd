@@ -1,6 +1,10 @@
 ---
-pagetitle: "AequilibraE: transportation modelling in Python"
+pagetitle: "AequilibraE: open-source transportation modeling"
 page-layout: custom
+listing:
+  - id: advisory-strip
+    contents: advisory-board.yml
+    template: _templates/advisory-strip.ejs
 ---
 
 ::: {.ae-home}
@@ -8,8 +12,8 @@ page-layout: custom
 <section class="ae-hero" aria-labelledby="hero-title">
 <div class="ae-wrap ae-hero__grid">
 <div class="ae-hero__text">
-<p class="ae-eyebrow">Open-source transportation modelling</p>
-<h1 id="hero-title">Transportation modelling in Python</h1>
+<p class="ae-eyebrow">Python · QGIS</p>
+<h1 id="hero-title">Open-Source Transportation modeling</h1>
 <p class="ae-hero__lede">Networks, assignment, distribution, transit and route choice in one open-source Python package, with a QGIS plugin for working on models in a map.</p>
 
 ::: {.ae-row .ae-hero__actions}
@@ -94,6 +98,20 @@ More ways to use the package.
 </div>
 </section>
 
+<section class="ae-advisory" aria-labelledby="advisory-title">
+<div class="ae-wrap">
+<p class="ae-eyebrow">Community</p>
+<h2 id="advisory-title">Advisory board</h2>
+<p>Practitioners and researchers who guide the direction of AequilibraE.</p>
+
+::: {#advisory-strip}
+:::
+
+[Meet the advisory board &rarr;](advisory-board.qmd){.ae-advisory__more}
+
+</div>
+</section>
+
 <section class="ae-sponsors" aria-labelledby="sponsors-title">
 <div class="ae-wrap ae-sponsors__grid">
 <div>
@@ -111,7 +129,7 @@ More ways to use the package.
 </div>
 </section>
 
-<section class="ae-services" aria-labelledby="services-title" style="--ae-pattern: url(assets/patterns/network-tile.svg)">
+<section class="ae-services" aria-labelledby="services-title">
 <div class="ae-wrap">
 <div class="ae-services__text">
 <p class="ae-eyebrow">Professional services</p>

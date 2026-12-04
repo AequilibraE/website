@@ -1,20 +1,28 @@
 /* Homepage only: every rule is scoped to .ae-home or to a body that contains it. */
 
 /* Navbar joins the hero into one graphite band: the hero starts under the fixed navbar */
-body.nav-fixed:has(.ae-home) { padding-top: 0; }
+body.nav-fixed:has(.ae-home) { padding-top: 0 !important; } /* Quarto sets the padding inline from the navbar height */
+#quarto-content > .ae-home { padding-top: 0; }
 body:has(.ae-home) #quarto-header .navbar { background: var(--graphite); border-bottom: 0; box-shadow: none; }
-body:has(.ae-home) #quarto-header .navbar-brand,
-body:has(.ae-home) #quarto-header .navbar-title,
-body:has(.ae-home) #quarto-header .nav-link,
-body:has(.ae-home) #quarto-header .navbar .bi,
-body:has(.ae-home) #quarto-header .aa-DetachedSearchButton { color: var(--on-graphite); }
-body:has(.ae-home) #quarto-header .navbar-title { font: 600 20px/24px var(--font-display); letter-spacing: -.02em; }
-body:has(.ae-home) #quarto-header .nav-link { opacity: .78; }
-body:has(.ae-home) #quarto-header .nav-link:hover,
-body:has(.ae-home) #quarto-header .nav-link.active,
-body:has(.ae-home) #quarto-header .nav-link:focus-visible { opacity: 1; color: var(--cobalt-bright); }
-body:has(.ae-home) #quarto-header .navbar-toggler { border-color: rgba(244, 243, 239, .4); }
-body:has(.ae-home) #quarto-header .navbar-toggler-icon { filter: invert(1) brightness(1.2); }
+body:has(.ae-home) #quarto-header .navbar .navbar-brand,
+body:has(.ae-home) #quarto-header .navbar .navbar-title,
+body:has(.ae-home) #quarto-header .navbar .nav-link,
+body:has(.ae-home) #quarto-header .navbar .quarto-color-scheme-toggle,
+body:has(.ae-home) #quarto-header .navbar .quarto-navbar-tools a,
+body:has(.ae-home) #quarto-header .navbar .aa-DetachedSearchButton,
+body:has(.ae-home) #quarto-header .navbar .aa-DetachedSearchButtonIcon,
+body:has(.ae-home) #quarto-header .navbar #quarto-search.type-overlay .aa-Autocomplete svg.aa-SubmitIcon { color: var(--on-graphite); }
+body:has(.ae-home) #quarto-header .navbar .quarto-color-scheme-toggle .bi::before { filter: brightness(0) invert(1); }
+body:has(.ae-home) #quarto-header .navbar .nav-link { opacity: .78; }
+body:has(.ae-home) #quarto-header .navbar .nav-link:hover,
+body:has(.ae-home) #quarto-header .navbar .nav-link:focus-visible,
+body:has(.ae-home) #quarto-header .navbar .nav-link.active,
+body:has(.ae-home) #quarto-header .navbar .nav-link.show { background: transparent; opacity: 1; color: var(--cobalt-bright); }
+body:has(.ae-home) #quarto-header .navbar .quarto-color-scheme-toggle:hover,
+body:has(.ae-home) #quarto-header .navbar .quarto-navbar-tools a:hover,
+body:has(.ae-home) #quarto-header .navbar .aa-DetachedSearchButton:hover { background: transparent; color: var(--cobalt-bright); }
+body:has(.ae-home) #quarto-header .navbar .navbar-toggler { border-color: rgba(244, 243, 239, .4); }
+body:has(.ae-home) #quarto-header .navbar .navbar-toggler-icon { filter: invert(1) brightness(1.2); }
 
 .ae-home { font-family: var(--font-sans); color: var(--ink); }
 .ae-home h1, .ae-home h2, .ae-home h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; border: 0; }
@@ -23,7 +31,7 @@ body:has(.ae-home) #quarto-header .navbar-toggler-icon { filter: invert(1) brigh
 .ae-eyebrow { font: 400 12px/16px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 12px !important; }
 
 /* Hero */
-.ae-hero { background: var(--graphite); color: var(--on-graphite); padding: 136px 0 96px; }
+.ae-hero { background: var(--graphite); color: var(--on-graphite); padding: 128px 0 96px; }
 .ae-hero__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
 .ae-hero .ae-eyebrow { color: var(--graphite-25); }
 .ae-hero h1 { margin: 0 0 24px; color: var(--on-graphite); font-size: clamp(40px, 3.2vw + 20px, 56px); line-height: 1.07; letter-spacing: -.02em; }
@@ -44,6 +52,13 @@ body:has(.ae-home) #quarto-header .navbar-toggler-icon { filter: invert(1) brigh
 .ae-section--modules { padding-block: 80px 96px; }
 .ae-home h2 { margin: 0 0 32px; font-size: 32px; line-height: 38px; color: var(--ink); }
 
+/* Advisory board */
+.ae-advisory { padding-bottom: 96px; }
+.ae-advisory .ae-wrap > p:not(.ae-eyebrow) { max-width: 40em; color: var(--ink-muted); font-size: 17px; line-height: 28px; }
+.ae-advisory h2 { margin-bottom: 16px; }
+#advisory-strip { margin: 32px 0; }
+.ae-advisory__more { font-weight: 600; color: var(--cobalt-ink); }
+
 /* Sponsors */
 .ae-sponsors { margin-top: 0; padding: 72px 0; background: var(--surface-raised); border-block: 1px solid var(--line); }
 .ae-sponsors .ae-wrap > div { max-width: 40em; }
@@ -52,14 +67,14 @@ body:has(.ae-home) #quarto-header .navbar-toggler-icon { filter: invert(1) brigh
 .ae-sponsors a:not(.ae-sponsors__logos a) { color: var(--cobalt-ink); }
 .ae-sponsors__logos { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-4); margin: 40px 0 0; padding: 0; }
 .ae-sponsors__logos li { margin: 0; }
-.ae-sponsors__logos a { display: flex; align-items: center; height: 80px; padding: 0 var(--space-6); background: var(--on-graphite); border: 1px solid var(--line); border-radius: var(--radius-md); transition: box-shadow .15s; }
+.ae-sponsors__logos a { display: flex; align-items: center; height: 80px; padding: 0 var(--space-6); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md); transition: box-shadow .15s; }
 .ae-sponsors__logos a:hover { box-shadow: var(--shadow-2); }
 .ae-sponsors__logos a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ae-sponsors__logos img { display: block; height: 48px; width: auto; }
 
 /* Professional services: one quiet band with the network pattern on its right side */
 .ae-services { position: relative; overflow: hidden; padding: 80px 0; background: var(--surface-sunken); }
-.ae-services::before { content: ""; position: absolute; inset: 0 0 0 auto; width: 45%; background: var(--ae-pattern); mask-image: linear-gradient(to right, transparent, #000 70%); }
+.ae-services::before { content: ""; position: absolute; inset: 0 0 0 auto; width: 45%; background: url(../assets/patterns/network-tile.svg); mask-image: linear-gradient(to right, transparent, #000 70%); }
 body.quarto-dark .ae-services::before { filter: invert(1); opacity: .5; }
 .ae-services__text { position: relative; max-width: 36em; }
 .ae-services p:not(.ae-eyebrow) { color: var(--ink-muted); font-size: 17px; line-height: 28px; }
