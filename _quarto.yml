@@ -32,7 +32,7 @@ website:
     right:
       - text: "Advisory board"
         href: advisory-board.qmd
-      - text: 'See it live <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'
+      - text: 'See it in action <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'
         href: https://geo.outerloop.io/
         target: _blank
       - text: 'Professional services <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'
