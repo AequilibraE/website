@@ -110,9 +110,9 @@ jobs:
       group: deploy-${{ matrix.target.dest }}
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: AequilibraE/qaequilibrae
           ref: ${{ matrix.target.qae_ref }}
@@ -120,7 +120,7 @@ jobs:
       # aequilibrae, once connected: the same step with repository AequilibraE/aequilibrae,
       # path _sources/aequilibrae and its own ref, plus --aequilibrae _sources/aequilibrae below.
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install pyyaml
