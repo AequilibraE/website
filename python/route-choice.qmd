@@ -1,5 +1,0 @@
----
-title: "Route choice"
----
-
-Generating choice sets and assigning trips to routes with the path-size logit model.

@@ -1,5 +1,0 @@
----
-title: "Path computation"
----
-
-Computing shortest paths between nodes and building skim matrices with the path computation module.

@@ -1,5 +1,0 @@
----
-title: "Public transport"
----
-
-Importing a GTFS feed into the project, building the transit graph, and running transit assignment.

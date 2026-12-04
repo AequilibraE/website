@@ -1,8 +1,0 @@
----
-title: "Skimming"
-description: "Compute shortest-path skim matrices between zones."
-categories: [Path computation]
-image: ../../../assets/illustrations/flow-map-graphite.svg
----
-
-Placeholder: real example arrives with the Python docs conversion.

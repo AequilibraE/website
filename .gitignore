@@ -5,5 +5,9 @@
 **/*.quarto_ipynb
 
 /qgis/
+/technical/
+/python/
 /_sidebar-qgis.yml
+/_sidebar-aequilibrae.yml
+/objects.json
 /_channel.yml

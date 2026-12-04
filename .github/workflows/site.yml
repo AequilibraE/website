@@ -39,6 +39,7 @@ jobs:
           P_REPO: ${{ github.event.client_payload.repo }}
           P_REF: ${{ github.event.client_payload.ref }}
           P_PR: ${{ github.event.client_payload.pr }}
+          GH_TOKEN: ${{ github.token }}
           # Unset means next/ (until cutover). Set it to "/" at cutover: GitHub cannot tell an empty variable from an unset one.
           DEPLOY_PREFIX: ${{ vars.DEPLOY_PREFIX }}
         run: |
@@ -48,16 +49,18 @@ jobs:
 
           targets=()
           cleanup=""
-          # add PATH QAE_REF LABEL ANALYTICS(true|false) DEPLOY(true|false)
+          # add PATH AEQ_REF QAE_REF LABEL ANALYTICS(true|false) DEPLOY(true|false)
           add() {
             local args=""
-            if [ "$4" = true ]; then args="--analytics"; fi
-            targets+=("$(jq -nc --arg path "$1" --arg dest "$prefix$1" --arg ref "$2" --arg label "$3" \
-              --arg args "$args" --argjson deploy "$5" \
-              '{path: $path, dest: $dest, url: ("https://www.aequilibrae.com/" + $dest), qae_ref: $ref, label: $label, args: $args, deploy: $deploy}')")
+            if [ "$5" = true ]; then args="--analytics"; fi
+            targets+=("$(jq -nc --arg path "$1" --arg dest "$prefix$1" --arg aeq "$2" --arg qae "$3" --arg label "$4"               --arg args "$args" --argjson deploy "$6"               '{path: $path, dest: $dest, url: ("https://www.aequilibrae.com/" + $dest), aeq_ref: $aeq, qae_ref: $qae, label: $label, args: $args, deploy: $deploy}')")
           }
-          develop() { add develop/ develop develop true true; }
-          latest() { add latest/ main latest true true; }
+          develop() { add develop/ develop develop develop true true; }
+          # latest/ pairs the latest aequilibrae release (or the tag being released) with qaequilibrae main
+          latest() {
+            local tag="${1:-$(gh api repos/AequilibraE/aequilibrae/releases/latest --jq .tag_name)}"
+            add latest/ "$tag" main latest true true
+          }
 
           case "$EVENT" in
             push)
@@ -72,23 +75,34 @@ jobs:
               deploy=true
               if [ "$FORK" = true ]; then deploy=false; fi
               if [ "$ACTION" != closed ]; then
-                add "dev/website-$PR/" develop preview false "$deploy"
+                add "dev/website-$PR/" develop develop preview false "$deploy"
               elif [ "$deploy" = true ]; then
                 cleanup="dev/website-$PR/"
               fi ;;
             repository_dispatch)
               case "$ACTION" in
                 product-develop) develop ;;
-                product-release) latest ;;
+                product-release)
+                  if [ "$P_REPO" = aequilibrae ]; then
+                    if ! [[ "$P_REF" =~ ^v[0-9][0-9A-Za-z.]*$ ]]; then
+                      echo "Unsupported release tag: '$P_REF'" >&2; exit 1
+                    fi
+                    # Each aequilibrae release also gets a frozen snapshot at v/<version>/
+                    latest "$P_REF"
+                    add "v/${P_REF#v}/" "$P_REF" main "${P_REF#v}" true true
+                  else
+                    latest
+                  fi ;;
                 product-preview | product-preview-closed)
-                  # aequilibrae is not connected yet: add it here and in the checkout step of the build job.
-                  if [ "$P_REPO" != qaequilibrae ] || ! [[ "$P_PR" =~ ^[0-9]+$ ]]; then
+                  if ! [[ "$P_REPO" =~ ^q?aequilibrae$ ]] || ! [[ "$P_PR" =~ ^[0-9]+$ ]]; then
                     echo "Unsupported repo or PR number: '$P_REPO' '$P_PR'" >&2; exit 1
                   fi
-                  if [ "$ACTION" = product-preview ]; then
-                    add "dev/$P_REPO-$P_PR/" "$P_REF" preview false true
-                  else
+                  if [ "$ACTION" = product-preview-closed ]; then
                     cleanup="dev/$P_REPO-$P_PR/"
+                  elif [ "$P_REPO" = aequilibrae ]; then
+                    add "dev/$P_REPO-$P_PR/" "$P_REF" develop preview false true
+                  else
+                    add "dev/$P_REPO-$P_PR/" develop "$P_REF" preview false true
                   fi ;;
               esac ;;
           esac
@@ -117,13 +131,33 @@ jobs:
           repository: AequilibraE/qaequilibrae
           ref: ${{ matrix.target.qae_ref }}
           path: _sources/qaequilibrae
-      # aequilibrae, once connected: the same step with repository AequilibraE/aequilibrae,
-      # path _sources/aequilibrae and its own ref, plus --aequilibrae _sources/aequilibrae below.
 
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: AequilibraE/aequilibrae
+          ref: ${{ matrix.target.aeq_ref }}
+          path: _sources/aequilibrae
+
+      - uses: astral-sh/setup-uv@v10.0.1
         with:
           python-version: "3.12"
-      - run: pip install pyyaml
+
+      # AequilibraE is built from the checkout: the examples run against it and the API reference reads it
+      - name: Install AequilibraE
+        working-directory: _sources/aequilibrae
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsqlite3-mod-spatialite libspatialite-dev
+          uv venv --python 3.12 "$GITHUB_WORKSPACE/.venv"
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+          uv pip install --python "$GITHUB_WORKSPACE/.venv" ".[create]" --group docs pyyaml
+
+      - name: Generate the AequilibraE pages
+        working-directory: _sources/aequilibrae
+        run: |
+          python docs/scripts/data_model.py
+          python docs/scripts/examples.py
+          cd docs && quartodoc build
 
       - uses: quarto-dev/quarto-actions/setup@v2
 
@@ -133,7 +167,7 @@ jobs:
           LABEL: ${{ matrix.target.label }}
           ARGS: ${{ matrix.target.args }}
         run: |
-          python scripts/assemble.py --qaequilibrae _sources/qaequilibrae --site-url "$SITE_URL" --label "$LABEL" $ARGS
+          python scripts/assemble.py --aequilibrae _sources/aequilibrae --qaequilibrae _sources/qaequilibrae             --site-url "$SITE_URL" --label "$LABEL" $ARGS
           quarto render
 
       # Fork PRs have no secrets: they are built but not deployed.

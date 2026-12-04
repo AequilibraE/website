@@ -1,5 +1,0 @@
----
-title: "Other applications"
----
-
-Applications of AequilibraE that do not belong to a single module, such as visualising results with SimWrapper.

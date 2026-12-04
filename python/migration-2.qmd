@@ -1,5 +1,0 @@
----
-title: "Migrating to AequilibraE 2.0"
----
-
-What changes between AequilibraE 1.x and 2.0, what to do before upgrading a project, and how to update existing scripts to the new API.

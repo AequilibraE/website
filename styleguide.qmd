@@ -148,7 +148,7 @@ Import a network from OpenStreetMap and review its link types.
 
 ```markdown
 :::: {.ae-cards}
-::: {.ae-card icon="assignment" eyebrow="Module" title="Traffic assignment" href="python/traffic-assignment.qmd"}
+::: {.ae-card icon="assignment" eyebrow="Module" title="Traffic assignment" href="technical/traffic-assignment.qmd"}
 Static equilibrium with MSA, Frank-Wolfe, CFW and BFW.
 :::
 ::: {.ae-card title="Without icon or link"}
@@ -160,7 +160,7 @@ A card can hold only a title and some text.
 ## Related links
 
 ::: {.ae-related title="In practice"}
-- [Python: Traffic assignment](python/traffic-assignment.qmd)
+- [Traffic assignment](technical/traffic-assignment.qmd)
 - [QGIS: Traffic assignment menu](qgis/index.qmd)
 :::
 
@@ -169,7 +169,7 @@ A raised box with an eyebrow title and a compact list of links. The title is fre
 
 ```markdown
 ::: {.ae-related title="In practice"}
-- [Python: Traffic assignment](python/traffic-assignment.qmd)
+- [Traffic assignment](technical/traffic-assignment.qmd)
 - [QGIS: Traffic assignment menu](qgis/index.qmd)
 :::
 ```

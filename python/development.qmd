@@ -1,5 +1,0 @@
----
-title: "Development"
----
-
-How to contribute to AequilibraE: setting up a development environment, the requirements for pull requests, support, and the roadmap.

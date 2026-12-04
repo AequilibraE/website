@@ -3,10 +3,12 @@ project:
   output-dir: _site
   render:
     - "**/*.qmd"
+    - "**/*.ipynb"
   resources:
     - assets/**
 
 metadata-files:
+  - _sidebar-aequilibrae.yml
   - _sidebar-qgis.yml
   - _channel.yml
 
@@ -47,44 +49,6 @@ website:
   search:
     location: navbar
     type: overlay
-  sidebar:
-    - id: technical
-      title: "Technical documentation"
-      contents:
-        - text: "Overview"
-          href: technical/index.qmd
-        - technical/project-structure.qmd
-        - technical/networks.qmd
-        - technical/path-computation.qmd
-        - technical/traffic-assignment.qmd
-        - technical/distribution.qmd
-        - technical/public-transport.qmd
-        - technical/route-choice.qmd
-    - id: python
-      title: "Python"
-      contents:
-        - section: "Get started"
-          contents:
-            - text: "Overview"
-              href: python/index.qmd
-            - python/installation.qmd
-            - python/migration-2.qmd
-        - section: "Modules"
-          contents:
-            - python/project.qmd
-            - python/run-module.qmd
-            - python/network-manipulation.qmd
-            - python/path-computation.qmd
-            - python/traffic-assignment.qmd
-            - python/distribution.qmd
-            - python/public-transport.qmd
-            - python/route-choice.qmd
-            - python/other-applications.qmd
-        - section: "Examples and reference"
-          contents:
-            - python/examples/index.qmd
-            - python/api/index.qmd
-        - python/development.qmd
   page-footer:
     left: "© 2026 AequilibraE developers · a product of [Outer Loop Consulting](https://www.outerloop.io)"
     right:
@@ -104,6 +68,11 @@ ae-source:
 
 filters:
   - aequilibrae
+  - interlinks
+
+# objects.json comes from quartodoc in the aequilibrae checkout (scripts/assemble.py copies it)
+interlinks:
+  autolink: false
 
 format:
   html:

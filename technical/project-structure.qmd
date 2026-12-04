@@ -1,5 +1,0 @@
----
-title: "Project structure"
----
-
-The components of an AequilibraE project and how they are stored: the project database and its tables, the results database, the parameter file, and the transit database.

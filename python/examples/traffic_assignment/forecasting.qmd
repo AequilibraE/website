@@ -1,8 +1,0 @@
----
-title: "Forecasting"
-description: "Assign a forecast trip table to a network and compare it with the base year."
-categories: [Traffic assignment]
-image: ../../../assets/illustrations/flow-map.svg
----
-
-Placeholder: real example arrives with the Python docs conversion.
