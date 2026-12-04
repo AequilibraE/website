@@ -3,18 +3,6 @@ pagetitle: "AequilibraE: transportation modelling in Python"
 page-layout: custom
 ---
 
-<svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
-<symbol id="i-zone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5l6-3.5 10 3-1.25 10L11 20l-7-5z"/><circle fill="currentColor" stroke="none" cx="11.5" cy="11.5" r="2"/></symbol>
-<symbol id="i-timetable" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="13" height="12.5" rx="2"/><path d="M3.5 9.5h13M7 3.5v3M13 3.5v3"/><circle cx="17.5" cy="16.5" r="4"/><path d="M17.5 14.75v1.75l1.25 1"/></symbol>
-<symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5L12 4l8 4M4 7.5l8 4 8-3.5M12 11.5L7.5 18.5M12 11.5l5.5 8M7.5 18.5h10M20 8l-2.5 11.5"/><circle fill="currentColor" stroke="none" cx="4" cy="7.5" r="2"/><circle fill="currentColor" stroke="none" cx="12" cy="4" r="2"/><circle fill="currentColor" stroke="none" cx="20" cy="8" r="2"/><circle fill="currentColor" stroke="none" cx="12" cy="11.5" r="2.25"/><circle fill="currentColor" stroke="none" cx="7.5" cy="18.5" r="2"/><circle fill="currentColor" stroke="none" cx="17.5" cy="19.5" r="2"/></symbol>
-<symbol id="i-travel-time" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V10M10 3.5h4M12 3.5v3M17.5 7.5l1.5-1.5"/></symbol>
-<symbol id="i-assignment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/><path d="M5.6 10.4C8 5 16 5 18.4 10.4"/><path d="M5.6 13.6C8 19 16 19 18.4 13.6"/><circle fill="currentColor" stroke="none" cx="4" cy="12" r="2.25"/><circle fill="currentColor" stroke="none" cx="20" cy="12" r="2.25"/></symbol>
-<symbol id="i-matrix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.25h17M3.5 14.75h17M9.25 3.5v17M14.75 3.5v17"/><rect fill="currentColor" stroke="none" x="10.75" y="10.75" width="2.5" height="2.5" rx=".5"/></symbol>
-<symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14.5" rx="2.5"/><path d="M5 11h14"/><path d="M9 6h6"/><path d="M8 17.5V20.5M16 17.5V20.5"/><path d="M8.25 14.25h.01M15.75 14.25h.01"/></symbol>
-<symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5c0-3 2.5-4.25 7-4.25s7-1.5 7-4.25-2.25-3.5-5-3.75"/><circle fill="currentColor" stroke="none" cx="5" cy="19.5" r="2"/><path d="M8 9.5S5 6.4 5 4.5a3 3 0 0 1 6 0c0 1.9-3 5-3 5Z"/></symbol>
-<symbol id="i-intersection" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/><path d="M12 4.5v2M12 17.5v2M4.5 12h2M17.5 12h2"/></symbol>
-</svg>
-
 ::: {.ae-home}
 
 <section class="ae-hero" aria-labelledby="hero-title">
@@ -24,10 +12,10 @@ page-layout: custom
 <h1 id="hero-title">Transportation modelling in Python</h1>
 <p class="ae-hero__lede">Networks, assignment, distribution, transit and route choice in one open-source Python package, with a QGIS plugin for working on models in a map.</p>
 
-::: {.ae-hero__actions}
+::: {.ae-row .ae-hero__actions}
 <button class="ae-btn ae-btn--accent ae-install" type="button" data-copy="pip install aequilibrae" title="Copy to clipboard"><span class="ae-install__cmd">pip install aequilibrae</span><span class="ae-install__done" aria-hidden="true">Copied</span><svg class="ae-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg></button>
-[Get started](python/index.qmd){.ae-btn .ae-btn--primary}
-[QGIS plugin](qgis/index.qmd){.ae-btn .ae-btn--outline}
+{{< button "Get started" href="python/index.qmd" kind=primary >}}
+{{< button "QGIS plugin" href="qgis/index.qmd" kind=outline >}}
 <span class="visually-hidden" role="status"></span>
 :::
 
@@ -40,30 +28,22 @@ page-layout: custom
 <div class="ae-wrap">
 <p class="ae-eyebrow">Documentation</p>
 <h2 id="ways-title">Three ways in</h2>
-<div class="ae-grid ae-grid--3">
 
-::: {.ae-card}
-<p class="ae-card__eyebrow">Reference</p>
-<h3 class="ae-card__title">[Technical documentation](technical/index.qmd)</h3>
-<p class="ae-card__body">Methods, algorithms and the project data model behind AequilibraE.</p>
-<p class="ae-card__more" aria-hidden="true">Read the methods &rarr;</p>
+::::: {.ae-cards}
+::: {.ae-card eyebrow="Reference" title="Technical documentation" href="technical/index.qmd"}
+Methods, algorithms and the project data model behind AequilibraE.
 :::
 
-::: {.ae-card}
-<p class="ae-card__eyebrow">Package</p>
-<h3 class="ae-card__title">[Python](python/index.qmd)</h3>
-<p class="ae-card__body">Install the package, work through the examples and look up the API reference.</p>
-<p class="ae-card__more" aria-hidden="true">Start with Python &rarr;</p>
+::: {.ae-card eyebrow="Package" title="Python" href="python/index.qmd"}
+Install the package, work through the examples and look up the API reference.
 :::
 
-::: {.ae-card}
-<p class="ae-card__eyebrow">Plugin</p>
-<h3 class="ae-card__title">[QGIS](qgis/index.qmd)</h3>
-<p class="ae-card__body">The QAequilibrae plugin: build, edit and run models in a map.</p>
-<p class="ae-card__more" aria-hidden="true">Open the plugin guide &rarr;</p>
+::: {.ae-card eyebrow="Plugin" title="QGIS" href="qgis/index.qmd"}
+The QAequilibrae plugin: build, edit and run models in a map.
 :::
 
-</div>
+:::::
+
 </div>
 </section>
 
@@ -71,63 +51,46 @@ page-layout: custom
 <div class="ae-wrap">
 <p class="ae-eyebrow">Python package</p>
 <h2 id="modules-title">What you can model</h2>
-<div class="ae-grid ae-grid--3">
 
-::: {.ae-card}
-<span class="ae-card__icon"><svg class="ae-icon" aria-hidden="true"><use href="#i-zone"/></svg></span>
-<h3 class="ae-card__title">[The AequilibraE project](python/project.qmd)</h3>
-<p class="ae-card__body">Get to know the structure of a project.</p>
+::::: {.ae-cards}
+::: {.ae-card icon="zone" title="The AequilibraE project" href="python/project.qmd"}
+Get to know the structure of a project.
 :::
 
-::: {.ae-card}
-<span class="ae-card__icon"><svg class="ae-icon" aria-hidden="true"><use href="#i-timetable"/></svg></span>
-<h3 class="ae-card__title">[Run module](python/run-module.qmd)</h3>
-<p class="ae-card__body">Run whole model pipelines.</p>
+::: {.ae-card icon="timetable" title="Run module" href="python/run-module.qmd"}
+Run whole model pipelines.
 :::
 
-::: {.ae-card}
-<span class="ae-card__icon"><svg class="ae-icon" aria-hidden="true"><use href="#i-network"/></svg></span>
-<h3 class="ae-card__title">[Network manipulation](python/network-manipulation.qmd)</h3>
-<p class="ae-card__body">Create and edit networks and models.</p>
+::: {.ae-card icon="network" title="Network manipulation" href="python/network-manipulation.qmd"}
+Create and edit networks and models.
 :::
 
-::: {.ae-card}
-<span class="ae-card__icon"><svg class="ae-icon" aria-hidden="true"><use href="#i-travel-time"/></svg></span>
-<h3 class="ae-card__title">[Path computation](python/path-computation.qmd)</h3>
-<p class="ae-card__body">Skim matrices and shortest paths.</p>
+::: {.ae-card icon="travel-time" title="Path computation" href="python/path-computation.qmd"}
+Skim matrices and shortest paths.
 :::
 
-::: {.ae-card}
-<span class="ae-card__icon"><svg class="ae-icon" aria-hidden="true"><use href="#i-assignment"/></svg></span>
-<h3 class="ae-card__title">[Traffic assignment](python/traffic-assignment.qmd)</h3>
-<p class="ae-card__body">Static equilibrium with MSA, Frank-Wolfe, CFW and BFW.</p>
+::: {.ae-card icon="assignment" title="Traffic assignment" href="python/traffic-assignment.qmd"}
+Static equilibrium with MSA, Frank-Wolfe, CFW and BFW.
 :::
 
-::: {.ae-card}
-<span class="ae-card__icon"><svg class="ae-icon" aria-hidden="true"><use href="#i-matrix"/></svg></span>
-<h3 class="ae-card__title">[Distribution](python/distribution.qmd)</h3>
-<p class="ae-card__body">Gravity models and iterative proportional fitting.</p>
+::: {.ae-card icon="matrix" title="Distribution" href="python/distribution.qmd"}
+Gravity models and iterative proportional fitting.
 :::
 
-::: {.ae-card}
-<span class="ae-card__icon"><svg class="ae-icon" aria-hidden="true"><use href="#i-bus"/></svg></span>
-<h3 class="ae-card__title">[Public transport](python/public-transport.qmd)</h3>
-<p class="ae-card__body">Import GTFS feeds, transit assignment and skimming.</p>
+::: {.ae-card icon="bus" title="Public transport" href="python/public-transport.qmd"}
+Import GTFS feeds, transit assignment and skimming.
 :::
 
-::: {.ae-card}
-<span class="ae-card__icon"><svg class="ae-icon" aria-hidden="true"><use href="#i-route"/></svg></span>
-<h3 class="ae-card__title">[Route choice](python/route-choice.qmd)</h3>
-<p class="ae-card__body">Choice sets and route choice models.</p>
+::: {.ae-card icon="route" title="Route choice" href="python/route-choice.qmd"}
+Choice sets and route choice models.
 :::
 
-::: {.ae-card}
-<span class="ae-card__icon"><svg class="ae-icon" aria-hidden="true"><use href="#i-intersection"/></svg></span>
-<h3 class="ae-card__title">[Other applications](python/other-applications.qmd)</h3>
-<p class="ae-card__body">More ways to use the package.</p>
+::: {.ae-card icon="intersection" title="Other applications" href="python/other-applications.qmd"}
+More ways to use the package.
 :::
 
-</div>
+:::::
+
 </div>
 </section>
 
@@ -155,8 +118,8 @@ page-layout: custom
 <h2 id="services-title">Training, model development and support</h2>
 <p>Outer Loop Consulting, the team behind AequilibraE, works with agencies and consultancies on training, model development and support.</p>
 
-::: {.ae-services__action}
-[Visit Outer Loop Consulting](https://www.outerloop.io/aequilibrae/){.ae-btn .ae-btn--secondary}
+::: {.ae-row}
+{{< button "Visit Outer Loop Consulting" href="https://www.outerloop.io/aequilibrae/" kind=secondary >}}
 :::
 
 </div>

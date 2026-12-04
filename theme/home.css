@@ -1,6 +1,7 @@
 /* Homepage only: every rule is scoped to .ae-home or to a body that contains it. */
 
-/* Navbar joins the hero into one graphite band */
+/* Navbar joins the hero into one graphite band: the hero starts under the fixed navbar */
+body.nav-fixed:has(.ae-home) { padding-top: 0; }
 body:has(.ae-home) #quarto-header .navbar { background: var(--graphite); border-bottom: 0; box-shadow: none; }
 body:has(.ae-home) #quarto-header .navbar-brand,
 body:has(.ae-home) #quarto-header .navbar-title,
@@ -27,14 +28,12 @@ body:has(.ae-home) #quarto-header .navbar-toggler-icon { filter: invert(1) brigh
 .ae-hero .ae-eyebrow { color: var(--graphite-25); }
 .ae-hero h1 { margin: 0 0 24px; color: var(--on-graphite); font-size: clamp(40px, 3.2vw + 20px, 56px); line-height: 1.07; letter-spacing: -.02em; }
 .ae-hero__lede { max-width: 34em; font-size: 18px; line-height: 28px; color: rgba(244, 243, 239, .78); }
-.ae-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.ae-hero__actions p { display: contents; }
+.ae-hero__actions { margin: 32px 0 0; gap: 12px; }
 .ae-hero__art { width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid rgba(244, 243, 239, .1); }
 .ae-home .ae-hero .ae-btn--primary { background: var(--on-graphite); color: var(--graphite); }
 .ae-home .ae-hero .ae-btn--primary:hover { background: var(--graphite-25); }
 .ae-btn--outline { background: transparent; color: var(--on-graphite); border-color: rgba(244, 243, 239, .4); }
 .ae-btn--outline:hover { background: rgba(244, 243, 239, .08); border-color: var(--on-graphite); color: var(--on-graphite); }
-.ae-hero .ae-btn { text-decoration: none; }
 .ae-install { position: relative; font-family: var(--font-mono); font-weight: 400; }
 .ae-install__done { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; font-family: var(--font-sans); font-weight: 600; }
 .ae-install.is-copied > * { opacity: 0; }
@@ -44,29 +43,19 @@ body:has(.ae-home) #quarto-header .navbar-toggler-icon { filter: invert(1) brigh
 .ae-section { padding-top: 88px; }
 .ae-section--modules { padding-block: 80px 96px; }
 .ae-home h2 { margin: 0 0 32px; font-size: 32px; line-height: 38px; color: var(--ink); }
-.ae-grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
-
-/* Cards: the title link covers the whole card */
-.ae-home .ae-card { position: relative; }
-.ae-home .ae-card p { margin: 0; }
-.ae-card__title a { color: inherit; text-decoration: none; }
-.ae-card__title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-md); }
-.ae-card__title a:focus-visible { outline: none; }
-.ae-card:has(a:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ae-card:has(a:hover) { box-shadow: var(--shadow-2); border-color: var(--line-strong); transform: translateY(-1px); }
-.ae-card:has(a:hover) .ae-card__title a { color: var(--cobalt-ink); }
 
 /* Sponsors */
-.ae-sponsors { margin-top: 96px; padding: 72px 0; background: var(--surface-raised); border-block: 1px solid var(--line); }
+.ae-sponsors { margin-top: 0; padding: 72px 0; background: var(--surface-raised); border-block: 1px solid var(--line); }
 .ae-sponsors .ae-wrap > div { max-width: 40em; }
+.ae-sponsors h2, .ae-services h2 { margin-bottom: 16px; }
 .ae-sponsors p:not(.ae-eyebrow) { color: var(--ink-muted); font-size: 17px; line-height: 28px; }
 .ae-sponsors a:not(.ae-sponsors__logos a) { color: var(--cobalt-ink); }
 .ae-sponsors__logos { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-4); margin: 40px 0 0; padding: 0; }
 .ae-sponsors__logos li { margin: 0; }
-.ae-sponsors__logos a { display: flex; align-items: center; height: 72px; padding: 0 var(--space-6); background: var(--on-graphite); border: 1px solid var(--line); border-radius: var(--radius-md); transition: box-shadow .15s; }
+.ae-sponsors__logos a { display: flex; align-items: center; height: 80px; padding: 0 var(--space-6); background: var(--on-graphite); border: 1px solid var(--line); border-radius: var(--radius-md); transition: box-shadow .15s; }
 .ae-sponsors__logos a:hover { box-shadow: var(--shadow-2); }
 .ae-sponsors__logos a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ae-sponsors__logos img { display: block; height: 40px; width: auto; }
+.ae-sponsors__logos img { display: block; height: 48px; width: auto; }
 
 /* Professional services: one quiet band with the network pattern on its right side */
 .ae-services { position: relative; overflow: hidden; padding: 80px 0; background: var(--surface-sunken); }
@@ -75,8 +64,6 @@ body.quarto-dark .ae-services::before { filter: invert(1); opacity: .5; }
 .ae-services__text { position: relative; max-width: 36em; }
 .ae-services p:not(.ae-eyebrow) { color: var(--ink-muted); font-size: 17px; line-height: 28px; }
 .ae-services__action { margin-top: 28px; }
-.ae-services__action p { display: contents; }
-.ae-services .ae-btn { text-decoration: none; }
 
 @media (max-width: 900px) {
   .ae-hero { padding: 112px 0 64px; }
@@ -87,5 +74,5 @@ body.quarto-dark .ae-services::before { filter: invert(1); opacity: .5; }
   .ae-wrap { padding-inline: var(--space-4); }
   .ae-home h2 { font-size: 28px; line-height: 34px; }
   .ae-section { padding-top: 64px; }
-  .ae-sponsors { margin-top: 64px; padding: 56px 0; }
+  .ae-sponsors { padding: 56px 0; }
 }
