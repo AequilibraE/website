@@ -76,6 +76,8 @@ interlinks:
 
 format:
   html:
+    grid:
+      sidebar-width: 375px
     theme:
       light: theme/light.scss
       dark: theme/dark.scss

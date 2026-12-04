@@ -23,8 +23,10 @@ def copy_section(docs, folder, repo):
 
 
 def copy_sidebars(docs, ids, out):
+    """Copy the sidebars, docked as in the QAequilibraE docs: Quarto takes the style of the first sidebar for all."""
     sidebars = yaml.safe_load((docs / "_quarto.yml").read_text(encoding="utf-8"))["website"]["sidebar"]
-    write_yaml(ROOT / out, {"website": {"sidebar": [s for s in sidebars if s.get("id") in ids]}})
+    sidebars = [{**s, "style": "docked"} for s in sidebars if s.get("id") in ids]
+    write_yaml(ROOT / out, {"website": {"sidebar": sidebars}})
 
 
 def assemble_qgis(source):
