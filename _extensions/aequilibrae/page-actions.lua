@@ -1,15 +1,41 @@
 -- "Edit this page" and "Report an issue" links for the repo a page really comes from.
 -- Metadata ae-source {repo, branch, root}: root is the folder of the source repo that maps to the project root.
--- page-actions.js moves the links under the table of contents; without it they stay at the bottom of the page.
+-- page-actions.js moves the links into the margin; without it they stay at the bottom of the page.
 local function text(value) return value and pandoc.utils.stringify(value) or "" end
 
 local function escape(s)
   return (s:gsub("[^0-9A-Za-z%-_.~]", function(c) return string.format("%%%02X", c:byte()) end))
 end
 
+local function html_escape(s)
+  return (s:gsub("[&<>\"]", { ["&"] = "&amp;", ["<"] = "&lt;", [">"] = "&gt;", ['"'] = "&quot;" }))
+end
+
 function Pandoc(doc)
+  if text(doc.meta["page-layout"]) == "custom" then
+    local tabs = doc.meta["ae-splash-tabs"]
+    if not tabs then return end
+    local label = text(doc.meta["pagetitle"])
+    if label == "" then label = "Section" end
+    local parts = { '<nav class="ae-tabs ae-tabs--level1" data-ae-splash-tabs="true" aria-label="' .. html_escape(label) .. ' documentation">' }
+    for _, tab in ipairs(tabs) do
+      local href = html_escape(text(tab.href))
+      local title = html_escape(text(tab.text))
+      local cls = tab.active == true and ' class="active" aria-current="page"' or ""
+      parts[#parts + 1] = '<a href="' .. href .. '"' .. cls .. '>' .. title .. '</a>'
+    end
+    parts[#parts + 1] = '</nav>'
+    table.insert(doc.blocks, pandoc.RawBlock("html", table.concat(parts, "")))
+    quarto.doc.add_html_dependency({
+      name = "ae-page-actions",
+      version = "1.0.0",
+      scripts = { { path = "page-actions.js", afterBody = true } },
+    })
+    return doc
+  end
+
   local src = doc.meta["ae-source"]
-  if not src or text(doc.meta["page-layout"]) == "custom" then return end
+  if not src then return end
 
   local root = (quarto.project.directory or ""):gsub("\\", "/")
   local path = quarto.doc.input_file:gsub("\\", "/"):sub(#root + 2)

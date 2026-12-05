@@ -17,9 +17,10 @@ listing:
 <p class="ae-hero__lede">Networks, assignment, distribution, transit and route choice in one open-source Python package, with a QGIS plugin for working on models in a map.</p>
 
 ::: {.ae-row .ae-hero__actions}
-{{< button "See it in action" href="https://geo.outerloop.io/" kind=accent >}}
-{{< button "Python package" href="python/index.qmd" kind=primary >}}
-{{< button "QGIS plugin" href="qgis/index.qmd" kind=outline >}}
+{{< button "Theory" href="technical/index.qmd" kind=primary >}}
+{{< button "Python" href="python/index.qmd" kind=primary >}}
+{{< button "QGIS" href="qgis/index.qmd" kind=primary >}}
+{{< button "Web - See it in action!" href="https://geo.outerloop.io/" kind=accent >}}
 :::
 
 </div>
@@ -108,11 +109,11 @@ Gravity models and iterative proportional fitting.
 <p>Sponsoring maintenance and new features is the most direct way to get the fixes and features your projects need. To talk about sponsorship, write to [aequilibrae@outerloop.io](mailto:aequilibrae@outerloop.io).</p>
 </div>
 <ul class="ae-sponsors__logos" aria-label="Current sponsors">
-<li><a href="https://www.outerloop.io" target="_blank" rel="noopener"><img src="assets/sponsors/outer-loop.svg" alt="Outer Loop Consulting"></a></li>
-<li><a href="https://www.ademe.fr" target="_blank" rel="noopener"><img src="assets/sponsors/sponsor2.png" alt="ADEME"></a></li>
-<li><a href="https://lafabriquedesmobilites.fr/" target="_blank" rel="noopener"><img src="assets/sponsors/sponsor3.png" alt="La Fabrique des Mobilités"></a></li>
-<li><a href="https://www.egis.fr/" target="_blank" rel="noopener"><img src="assets/sponsors/sponsor4.png" alt="Egis"></a></li>
-<li><a href="https://www.ipea.gov.br" target="_blank" rel="noopener"><img src="assets/sponsors/sponsor5.png" alt="Ipea"></a></li>
+<li><a href="https://www.outerloop.io"><img src="assets/sponsors/outer-loop.svg" alt="Outer Loop Consulting"></a></li>
+<li><a href="https://www.ademe.fr"><img src="assets/sponsors/sponsor2.png" alt="ADEME"></a></li>
+<li><a href="https://lafabriquedesmobilites.fr/"><img src="assets/sponsors/sponsor3.png" alt="La Fabrique des Mobilités"></a></li>
+<li><a href="https://www.egis.fr/"><img src="assets/sponsors/sponsor4.png" alt="Egis"></a></li>
+<li><a href="https://www.ipea.gov.br"><img src="assets/sponsors/sponsor5.png" alt="Ipea"></a></li>
 </ul>
 </div>
 </section>

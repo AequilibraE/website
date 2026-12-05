@@ -19,8 +19,11 @@ website:
   repo-url: https://github.com/AequilibraE/aequilibrae
   page-navigation: true
   bread-crumbs: true
+  favicon: assets/brand/favicon.svg
   navbar:
     title: "AequilibraE"
+    logo: assets/brand/aequilibrae-mark.svg
+    logo-alt: ""
     search: true
     left:
       - text: "Technical documentation"
@@ -34,10 +37,8 @@ website:
         href: advisory-board.qmd
       - text: 'See it in action <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'
         href: https://geo.outerloop.io/
-        target: _blank
       - text: 'Professional services <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'
         href: https://www.outerloop.io/aequilibrae/
-        target: _blank
       - text: "{{< meta ae-label >}}"
         menu:
           - text: "Latest release"
@@ -99,4 +100,4 @@ format:
       dark: theme/highlight-dark.theme
     toc: true
     code-copy: true
-    link-external-newwindow: true
+    link-external-newwindow: false

@@ -9,3 +9,4 @@ contributes:
     - cards.lua
     - related.lua
     - page-actions.lua
+    - tab-title.lua

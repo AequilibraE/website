@@ -39,18 +39,70 @@ On macOS, install the build tools first: [macOS installation](macos_installation
 </div>
 </section>
 
-<section class="ae-section ae-section--modules" aria-labelledby="docs-title">
+<section class="ae-section ae-section--modules" aria-labelledby="menus-title">
+<div class="ae-wrap">
+<p class="ae-eyebrow">Menus in detail</p>
+<h2 id="menus-title">Find it by menu</h2>
+The pages follow the AequilibraE menu in QGIS, in the same order. [All menus on one page &rarr;](menus_in_detail.qmd){.ae-more}
+
+::::: {.ae-cards cols="4"}
+::: {.ae-card icon="timetable" title="Project" href="menus_in_detail/project.qmd"}
+Open and close projects, scenarios, parameters and the log.
+:::
+
+::: {.ae-card icon="network" title="Model building" href="menus_in_detail/model_building.qmd"}
+New projects from scratch, OSM or layers, then zones and connectors.
+:::
+
+::: {.ae-card icon="matrix" title="Data" href="menus_in_detail/data.qmd"}
+Link types, modes and matrix import.
+:::
+
+::: {.ae-card icon="truck" title="Routing" href="menus_in_detail/routing.qmd"}
+The traveling salesman problem.
+:::
+
+::: {.ae-card icon="zone" title="Trip distribution" href="menus_in_detail/trip_distribution.qmd"}
+Gravity models and iterative proportional fitting.
+:::
+
+::: {.ae-card icon="travel-time" title="Path computation" href="menus_in_detail/path_computation.qmd"}
+Shortest paths, skim matrices and the skim viewer.
+:::
+
+::: {.ae-card icon="car" title="Traffic assignment" href="menus_in_detail/traffic_assignment.qmd"}
+Run assignments, from the dialog or a YAML file.
+:::
+
+::: {.ae-card icon="route" title="Route choice" href="menus_in_detail/route_choice.qmd"}
+Choice sets, select link and sub-area analysis.
+:::
+
+::: {.ae-card icon="bus" title="Transit" href="menus_in_detail/transit.qmd"}
+GTFS import, transit skimming and assignment.
+:::
+
+::: {.ae-card icon="assignment" title="Mapping tools" href="menus_in_detail/mapping_tools.qmd"}
+Desire lines, stacked bandwidth and scenario comparison.
+:::
+
+::: {.ae-card icon="intersection" title="Options" href="menus_in_detail/options.qmd"}
+Plugin settings, such as breaking links at nodes.
+:::
+
+:::::
+
+</div>
+</section>
+
+<section class="ae-section" aria-labelledby="docs-title">
 <div class="ae-wrap">
 <p class="ae-eyebrow">Documentation</p>
 <h2 id="docs-title">Learn the plugin</h2>
 
-::::: {.ae-cards cols="4"}
+::::: {.ae-cards}
 ::: {.ae-card eyebrow="Start" title="Getting started" href="getting_started.qmd"}
 Install the plugin and its dependencies.
-:::
-
-::: {.ae-card eyebrow="Model" title="Menus in detail" href="menus_in_detail.qmd"}
-Every menu, from project tools to assignment and mapping.
 :::
 
 ::: {.ae-card eyebrow="Automate" title="Processing tools" href="processing_provider.qmd"}

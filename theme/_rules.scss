@@ -183,6 +183,11 @@ body.quarto-dark .btn-primary {
     letter-spacing: -0.02em;
   }
 
+  // Between the collapse breakpoint and 1200px the links leave no room for the name: the mark stands alone
+  @media (min-width: 992px) and (max-width: 1199.98px) {
+    .navbar-brand-logo + .navbar-brand { display: none; }
+  }
+
   .navbar-nav { gap: var(--space-1); }
 
   .nav-link {
