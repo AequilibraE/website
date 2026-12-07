@@ -4,8 +4,8 @@
   image: assets/people/pedro-camargo.jpg
   bio: >-
     Pedro is a transport scientist with more than 20 years of international experience in freight,
-    strategic and activity-based modeling. He is the creator of AequilibraE and leads its development at Outer Loop
-    Consulting. He holds a PhD in Transportation Science from the University of California, Irvine.
+    strategic and activity-based modeling, and the founder of Outer Loop Consulting. He is the creator of AequilibraE and leads 
+    its development at Outer Loop Consulting. He holds a PhD in Transportation Science from the University of California, Irvine.
   links:
     website: https://outerloop.io/about/pedro-camargo/
     linkedin: https://www.linkedin.com/in/pedrocamargo
@@ -49,6 +49,7 @@
 
 - name: Tom van Vuren
   role: Consultant
+  affiliation: Tessera Advisory
   image: assets/people/tom-van-vuren.jpg
   bio: >-
     Tom is a Chartered Transport Planning Professional and a founding partner of Tessera Advisory. He has advised
