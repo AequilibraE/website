@@ -12,6 +12,12 @@
       [body-content-end] 3em [body-end body-end-outset] minmax(200px, 280px) [page-end-inset page-end] 1fr
       [screen-end-inset] 1.5em [screen-end];
   }
+  /* Pages without a margin (Python and QGIS have no table of contents): the body alone, centred */
+  body.docked.fullcontent .page-columns {
+    grid-template-columns: [screen-start] 1.5em [screen-start-inset] 1fr
+      [page-start page-start-inset body-start-outset body-start body-content-start] minmax(500px, var(--ae-body))
+      [body-content-end body-end body-end-outset page-end-inset page-end] 1fr [screen-end-inset] 1.5em [screen-end];
+  }
 }
 
 /* Section navigation in the margin, above the table of contents */

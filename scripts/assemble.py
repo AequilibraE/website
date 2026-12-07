@@ -70,6 +70,8 @@ def copy_section(docs, folder, repo, sidebar=None):
     data = yaml.safe_load(metadata.read_text(encoding="utf-8")) if metadata.exists() else {}
     data["ae-source"] = {"repo": repo, "branch": "develop", "root": "docs"}
     data.update({"ae-title-prefix": "aeq", "title-prefix": ""})  # tab titles "aeq - Page title" (tab-title.lua)
+    if folder in ("python", "qgis"):
+        data["toc"] = False  # no "On this page" list in the right margin
     if sidebar:
         data["ae-splash-tabs"] = section_tabs(docs, folder, sidebar)
     write_yaml(metadata, data)
