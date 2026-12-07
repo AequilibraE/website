@@ -11,7 +11,7 @@ search: false
 <p class="ae-eyebrow">Leaving AequilibraE</p>
 <h1 id="leaving-title">You're heading to Outer Loop</h1>
 <p class="ae-hero__lede">See it in action runs on geo.outerloop.io, Outer Loop Consulting's web platform for AequilibraE. It's a separate site, run by Outer Loop Consulting rather than the AequilibraE project.</p>
-<p class="ae-leaving__count" aria-live="polite">Taking you there in <span id="ae-leaving-time">5 seconds</span>.</p>
+<p class="ae-leaving__count" aria-live="polite">Taking you there in <span id="ae-leaving-time">10 seconds</span>.</p>
 
 ::: {.ae-row .ae-hero__actions}
 {{< button "Go now" href="https://geo.outerloop.io/" kind=accent target="_self" >}}
@@ -25,7 +25,7 @@ search: false
 
 <script>
 (function () {
-  var left = 5, time = document.getElementById("ae-leaving-time");
+  var left = 10, time = document.getElementById("ae-leaving-time");
   var timer = setInterval(function () {
     left -= 1;
     time.textContent = left + (left === 1 ? " second" : " seconds");
