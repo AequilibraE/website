@@ -59,7 +59,9 @@ return {
     local icon_name = text(kwargs.icon)
     if icon_name then table.insert(content, svg(icon_name)) end
     table.insert(content, pandoc.Str(text(args[1])))
-    return pandoc.Link(content, text(kwargs.href) or "#", "", attr(classes))
+    local link = pandoc.Link(content, text(kwargs.href) or "#", "", attr(classes))
+    if text(kwargs.target) then link.attributes.target = text(kwargs.target) end
+    return link
   end,
 
   legend = function(args, kwargs)

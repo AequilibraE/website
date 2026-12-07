@@ -10,3 +10,4 @@ contributes:
     - related.lua
     - page-actions.lua
     - tab-title.lua
+    - links.lua

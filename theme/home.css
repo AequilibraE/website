@@ -40,6 +40,9 @@ body:has(.ae-tabs) .ae-hero__art { mask-image: linear-gradient(to right, transpa
 .ae-hero h1 { margin: 0 0 24px; color: var(--on-graphite); font-size: clamp(40px, 3.2vw + 20px, 56px); line-height: 1.07; letter-spacing: -.02em; }
 .ae-hero__lede { max-width: 34em; font-size: 18px; line-height: 28px; color: rgba(244, 243, 239, .78); }
 .ae-hero__actions { margin: 32px 0 0; gap: 12px; }
+/* Leaving page (see-it-in-action.qmd): one band down to the footer, with the countdown under the text */
+.ae-leaving { display: flex; align-items: center; min-height: calc(100vh - 64px); padding: 96px 0; }
+.ae-leaving__count { margin-top: 24px !important; color: var(--graphite-25); font: 400 14px/20px var(--font-mono); }
 /* The network fills the right of the band and fades out towards the text and at the band edges */
 .ae-hero__art { position: absolute; top: 0; right: 0; width: 62%; height: 100%; object-fit: cover; pointer-events: none;
   mask-image: linear-gradient(to right, transparent 8%, #000 62%), linear-gradient(to bottom, transparent 48px, #000 176px), linear-gradient(to top, transparent, #000 96px); mask-composite: intersect; }

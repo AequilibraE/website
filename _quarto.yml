@@ -36,7 +36,8 @@ website:
       - text: "Advisory board"
         href: advisory-board.qmd
       - text: 'See it in action <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'
-        href: https://geo.outerloop.io/
+        href: see-it-in-action.qmd
+        target: _blank
       - text: 'Professional services <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'
         href: https://www.outerloop.io/aequilibrae/
       - text: "{{< meta ae-label >}}"

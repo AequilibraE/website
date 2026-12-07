@@ -20,7 +20,7 @@ listing:
 {{< button "Theory" href="technical/index.qmd" kind=primary >}}
 {{< button "Python" href="python/index.qmd" kind=primary >}}
 {{< button "QGIS" href="qgis/index.qmd" kind=primary >}}
-{{< button "Web - See it in action!" href="https://geo.outerloop.io/" kind=accent >}}
+{{< button "Web - See it in action!" href="see-it-in-action.qmd" kind=accent target="_blank" >}}
 :::
 
 </div>
