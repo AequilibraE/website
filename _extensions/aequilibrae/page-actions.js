@@ -1,7 +1,5 @@
-// Docs page furniture: breadcrumbs above the title, section navigation and tabs, the API index filter, page actions
+// Docs page furniture: breadcrumbs, sidebar folding, API index filter, and page actions
 (function () {
-  var main = document.querySelector("main.content");
-
   // Quarto only shows its breadcrumbs in the mobile bar, and for a flat sidebar they hold the page alone.
   // Copy them above the title, led by the section: the navbar link for the current top-level folder.
   var crumbs = document.querySelector(".quarto-page-breadcrumbs");
@@ -24,160 +22,59 @@
     title.parentNode.insertBefore(copy, title);
   }
 
-  // Section splash pages (page-layout: custom) have no #quarto-sidebar; move their pre-rendered tabs into #quarto-header
-  var splashTabs = document.querySelector("nav[data-ae-splash-tabs]");
-  var pageHeader = document.getElementById("quarto-header");
-  if (splashTabs && pageHeader) {
-    pageHeader.appendChild(splashTabs);
-    var activeSplash = splashTabs.querySelector(".active");
-    if (activeSplash) splashTabs.scrollLeft = Math.max(0, activeSplash.offsetLeft - 16);
-  }
+  var tabs = document.querySelector("nav[data-ae-section-tabs]");
+  var active = tabs && tabs.querySelector(".active");
+  if (active) tabs.scrollLeft = Math.max(0, active.offsetLeft - 16);
 
-  // Section navigation from Quarto's sidebar, which is hidden on desktop (docs.css): the pages of the current section
-  // above the table of contents, and, in the Python docs, a tab for each top-level part under the navbar.
-  var menu = document.querySelector("#quarto-sidebar .sidebar-menu-container > ul");
-  if (menu) {
-    var root = new URL(document.querySelector("meta[name='quarto:offset']").content, location).pathname;
-    var current = menu.querySelector("a.sidebar-link.active");
-    var label = function (li) { return li.querySelector(".menu-text").textContent.trim(); };
-    var target = function (li) { return li.querySelector("a.sidebar-link[href]").getAttribute("href"); };
-    var items = function (ul) { return Array.prototype.filter.call(ul.children, function (li) { return li.matches("li.sidebar-item"); }); };
-    var link = function (li, active) {
-      var a = document.createElement("a");
-      a.href = target(li);
-      a.textContent = label(li);
-      if (active) { a.className = "active"; a.setAttribute("aria-current", "page"); }
-      return a;
-    };
-    var list = function (lis) {
-      var ul = document.createElement("ul");
-      lis.forEach(function (li) {
-        var item = document.createElement("li");
-        item.appendChild(link(li, current && li.contains(current)));
-        ul.appendChild(item);
+  // Store only explicit folds, not Quarto's defaults or the active page's open ancestors.
+  var sidebar = document.getElementById("quarto-sidebar");
+  if (tabs && sidebar) {
+    var key = "ae-sidebar-folds:" + tabs.firstElementChild.pathname;
+    var branches = new Map();
+    sidebar.querySelectorAll("ul.sidebar-section").forEach(function (branch) {
+      var parts = [];
+      for (var item = branch.parentElement; item; item = item.parentElement.closest("li.sidebar-item-section")) {
+        var label = item.querySelector(":scope > .sidebar-item-container .menu-text");
+        if (!label) break;
+        parts.unshift(label.textContent.trim());
+      }
+      branches.set(branch, JSON.stringify(parts));
+    });
+
+    function readFolds() {
+      try { return new Map(JSON.parse(sessionStorage.getItem(key) || "[]")); }
+      catch (_) { return new Map(); }
+    }
+
+    function restoreFolds() {
+      var saved = readFolds();
+      var current = sidebar.querySelector(".sidebar-link.active");
+      branches.forEach(function (id, branch) {
+        var open = current && branch.contains(current) ? true : saved.get(id);
+        if (typeof open !== "boolean") return;
+        branch.classList.toggle("show", open);
+        branch.parentElement.querySelectorAll(":scope > .sidebar-item-container [data-bs-target]").forEach(function (toggle) {
+          toggle.classList.toggle("collapsed", !open);
+          toggle.setAttribute("aria-expanded", String(open));
+        });
       });
-      return ul;
-    };
-
-    var ownLink = function (li) { return li.querySelector(":scope > .sidebar-item-container > a.sidebar-link[href]"); };
-    var subList = function (li) { return li.querySelector(":scope > ul.sidebar-section"); };
-    var makeTab = function (href, text, active, isExact, hasSub) {
-      var a = document.createElement("a");
-      a.href = href;
-      a.textContent = text;
-      if (hasSub) {
-        var chev = document.createElement("span");
-        chev.className = "ae-tabs__chevron";
-        chev.setAttribute("aria-hidden", "true");
-        chev.textContent = active ? "\u25BE" : "\u25B8";
-        a.appendChild(chev);
-      }
-      if (active) {
-        a.className = "active";
-        a.setAttribute("aria-current", isExact ? "page" : "true");
-      }
-      return a;
-    };
-
-    var relPath = location.pathname.slice(root.length);
-    var tabbed = relPath.indexOf("python/") === 0;
-    var multiRow = relPath.indexOf("technical/") === 0 || relPath.indexOf("qgis/") === 0;
-    var header = document.getElementById("quarto-header");
-
-    if (tabbed) {
-      // The open tab holds the current page; a page outside the sidebar (an example) goes with the deepest folder match
-      var open = items(menu).filter(function (li) { return current && li.contains(current); })[0];
-      if (!open) {
-        var depth = -1;
-        items(menu).forEach(function (li) {
-          var dir = new URL(target(li), location).pathname.replace(/[^/]*$/, "");
-          if (location.pathname.indexOf(dir) === 0 && dir.length > depth) { open = li; depth = dir.length; }
-        });
-      }
-      var tabs = document.createElement("nav");
-      tabs.className = "ae-tabs";
-      tabs.setAttribute("aria-label", "Python documentation");
-      items(menu).forEach(function (li) { tabs.appendChild(link(li, li === open)); });
-      header.appendChild(tabs);
-      var opened = tabs.querySelector(".active");
-      if (opened) tabs.scrollLeft = opened.offsetLeft - 16;
-    } else if (multiRow) {
-      var levelUl = menu;
-      var parentLi = null;
-      var sectionTitle = relPath.indexOf("qgis/") === 0 ? "QGIS documentation" : "Technical documentation";
-      for (var level = 1; level <= 3 && levelUl; level++) {
-        var lis = items(levelUl);
-        if (!lis.length) break;
-        var activeLi = lis.filter(function (li) { return current && li.contains(current); })[0];
-        if (!activeLi && level === 1) {
-          var maxDepth = -1;
-          lis.forEach(function (li) {
-            var dir = new URL(target(li), location).pathname.replace(/[^/]*$/, "");
-            if (location.pathname.indexOf(dir) === 0 && dir.length > maxDepth) { activeLi = li; maxDepth = dir.length; }
-          });
-        }
-        var rowNav = document.createElement("nav");
-        rowNav.className = "ae-tabs ae-tabs--level" + level;
-        rowNav.setAttribute("aria-label", level === 1 ? sectionTitle : label(parentLi) + " pages");
-        var parentOwn = parentLi && ownLink(parentLi);
-        if (parentOwn) {
-          rowNav.appendChild(makeTab(parentOwn.getAttribute("href"), "Overview", !!(current && parentOwn === current), true, false));
-        }
-        lis.forEach(function (li) {
-          var isActive = li === activeLi;
-          var childUl = subList(li);
-          var hasChildren = !!(childUl && items(childUl).length);
-          var own = ownLink(li);
-          var isExact = !!(current && own === current && !hasChildren);
-          rowNav.appendChild(makeTab(target(li), label(li), isActive, isExact, level === 2 && hasChildren));
-        });
-        header.appendChild(rowNav);
-        var activeTab = rowNav.querySelector(".active");
-        if (activeTab) rowNav.scrollLeft = Math.max(0, activeTab.offsetLeft - 16);
-        var nextUl = activeLi && subList(activeLi);
-        if (nextUl && items(nextUl).length) {
-          parentLi = activeLi;
-          levelUl = nextUl;
-        } else {
-          break;
-        }
-      }
     }
 
-    // A section's own page lists its pages; any other page lists the pages of the section it belongs to
-    var own = current && current.closest("li.sidebar-item-section");
-    var section = own && own.querySelector(":scope > .sidebar-item-container").contains(current)
-      ? own.querySelector(":scope > ul") : current && current.closest("ul.sidebar-section");
-    var margin = document.getElementById("quarto-margin-sidebar");
-    var pages = section && items(section);
-    if (!multiRow && margin && (section || (current && !tabbed)) && (!pages || pages.some(function (li) { return !li.matches(".sidebar-item-section"); }))) {
-      var nav = document.createElement("nav");
-      nav.className = "ae-section-nav";
-      nav.setAttribute("aria-label", "In this section");
-      var title = document.createElement("h2");
-      if (section) {
-        var holder = section.closest("li.sidebar-item-section");
-        title.textContent = label(holder);
-        var at = pages.filter(function (li) { return li.contains(current); })[0];
-        if (at && !own.querySelector(":scope > .sidebar-item-container").contains(current)) {
-          var count = document.createElement("span");
-          count.className = "ae-section-nav__count";
-          count.textContent = " · " + (pages.indexOf(at) + 1) + " of " + pages.length;
-          title.appendChild(count);
-        }
-      } else {
-        title.textContent = document.querySelector(".navbar-nav .nav-link.active").textContent.trim();
-      }
-      nav.appendChild(title);
-      nav.appendChild(list(pages || items(menu)));
-      if (section && !tabbed) {
-        var all = document.createElement("details");
-        all.innerHTML = "<summary>All sections</summary>";
-        all.appendChild(list(items(menu)));
-        nav.appendChild(all);
-      }
-      margin.insertBefore(nav, margin.firstChild);
+    function saveFold(event) {
+      var id = branches.get(event.target);
+      if (!id) return;
+      var saved = readFolds();
+      saved.set(id, event.type === "show.bs.collapse");
+      try { sessionStorage.setItem(key, JSON.stringify(Array.from(saved))); }
+      catch (_) { /* Folding still works when storage is unavailable. */ }
     }
+
+    restoreFolds();
+    sidebar.addEventListener("show.bs.collapse", saveFold);
+    sidebar.addEventListener("hide.bs.collapse", saveFold);
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) restoreFolds();
+    });
   }
 
   // API reference index: a filter over the names and summaries of each module
@@ -203,9 +100,9 @@
     });
   }
 
-  // Page actions: under the table of contents or the section navigation, otherwise they stay at the end of the page
+  // Page actions: under the table of contents, otherwise they stay at the end of the page
   var actions = document.querySelector(".ae-page-actions");
-  var toc = document.querySelector("#quarto-margin-sidebar nav[role=doc-toc]") || document.querySelector(".ae-section-nav");
+  var toc = document.querySelector("#quarto-margin-sidebar nav[role=doc-toc]");
   if (actions) {
     var report = actions.querySelector(".ae-report");
     report.href += "&body=" + encodeURIComponent("Page: " + location.href.split("#")[0]);

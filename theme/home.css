@@ -1,28 +1,28 @@
 /* Homepage and section splash pages: every rule is scoped to .ae-home or to a body that contains it. */
 
-/* Homepage merges navbar into the graphite hero; section splash pages with .ae-tabs keep the docs navbar */
-body.nav-fixed:has(.ae-home):not(:has(.ae-tabs)) { padding-top: 0 !important; } /* Quarto sets the padding inline from the navbar height */
+/* Homepage merges navbar into the graphite hero; section splash pages with section navigation keep the docs navbar */
+html:not(:has(meta[name="ae-section-nav"])) body.nav-fixed:has(.ae-home) { padding-top: 0 !important; } /* Quarto sets the padding inline from the navbar height */
 #quarto-content > .ae-home { padding-top: 0; }
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar { background: var(--graphite); border-bottom: 0; box-shadow: none; }
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .navbar-brand,
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .navbar-title,
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .nav-link,
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .quarto-color-scheme-toggle,
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .quarto-navbar-tools a,
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .aa-DetachedSearchButton,
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .aa-DetachedSearchButtonIcon,
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar #quarto-search.type-overlay .aa-Autocomplete svg.aa-SubmitIcon { color: var(--on-graphite); }
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .quarto-color-scheme-toggle .bi::before { filter: brightness(0) invert(1); }
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .nav-link { opacity: .78; }
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .nav-link:hover,
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .nav-link:focus-visible,
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .nav-link.active,
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .nav-link.show { background: transparent; opacity: 1; color: var(--cobalt-bright); }
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .quarto-color-scheme-toggle:hover,
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .quarto-navbar-tools a:hover,
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .aa-DetachedSearchButton:hover { background: transparent; color: var(--cobalt-bright); }
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .navbar-toggler { border-color: rgba(244, 243, 239, .4); }
-body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .navbar-toggler-icon { filter: invert(1) brightness(1.2); }
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar { background: var(--graphite); border-bottom: 0; box-shadow: none; }
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .navbar-brand,
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .navbar-title,
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .nav-link,
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .quarto-color-scheme-toggle,
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .quarto-navbar-tools a,
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .aa-DetachedSearchButton,
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .aa-DetachedSearchButtonIcon,
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar #quarto-search.type-overlay .aa-Autocomplete svg.aa-SubmitIcon { color: var(--on-graphite); }
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .quarto-color-scheme-toggle .bi::before { filter: brightness(0) invert(1); }
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .nav-link { opacity: .78; }
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .nav-link:hover,
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .nav-link:focus-visible,
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .nav-link.active,
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .nav-link.show { background: transparent; opacity: 1; color: var(--cobalt-bright); }
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .quarto-color-scheme-toggle:hover,
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .quarto-navbar-tools a:hover,
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .aa-DetachedSearchButton:hover { background: transparent; color: var(--cobalt-bright); }
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .navbar-toggler { border-color: rgba(244, 243, 239, .4); }
+html:not(:has(meta[name="ae-section-nav"])) body:has(.ae-home) #quarto-header .navbar .navbar-toggler-icon { filter: invert(1) brightness(1.2); }
 
 .ae-home { font-family: var(--font-sans); color: var(--ink); }
 .ae-home h1, .ae-home h2, .ae-home h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; border: 0; }
@@ -32,8 +32,8 @@ body:has(.ae-home):not(:has(.ae-tabs)) #quarto-header .navbar .navbar-toggler-ic
 
 /* Hero */
 .ae-hero { position: relative; overflow: hidden; background: var(--graphite); color: var(--on-graphite); padding: 128px 0 96px; }
-body:has(.ae-tabs) .ae-hero { padding: 72px 0 88px; }
-body:has(.ae-tabs) .ae-hero__art { mask-image: linear-gradient(to right, transparent 8%, #000 62%), linear-gradient(to bottom, transparent, #000 96px), linear-gradient(to top, transparent, #000 96px); }
+html:has(meta[name="ae-section-nav"]) .ae-hero { padding: 72px 0 88px; }
+html:has(meta[name="ae-section-nav"]) .ae-hero__art { mask-image: linear-gradient(to right, transparent 8%, #000 62%), linear-gradient(to bottom, transparent, #000 96px), linear-gradient(to top, transparent, #000 96px); }
 .ae-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
 .ae-hero__text { position: relative; z-index: 1; }
 .ae-hero .ae-eyebrow { color: var(--graphite-25); }
@@ -111,7 +111,7 @@ body.quarto-dark .ae-services::before { filter: invert(1); opacity: .5; }
 @media (max-width: 900px) {
   .ae-steps ol { grid-template-columns: 1fr; }
   .ae-hero { padding: 112px 0 64px; }
-  body:has(.ae-tabs) .ae-hero { padding: 56px 0 64px; }
+  html:has(meta[name="ae-section-nav"]) .ae-hero { padding: 56px 0 64px; }
   .ae-hero__grid { grid-template-columns: 1fr; gap: 32px; }
   .ae-hero__art { position: static; width: 100vw; height: auto; max-width: none; margin: 0 calc(50% - 50vw) -64px; mask-image: linear-gradient(to bottom, transparent, #000 45%); }
   .ae-services::before { display: none; }

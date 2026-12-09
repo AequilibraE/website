@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: _site
+  post-render: python3 scripts/place_section_tabs.py
   render:
     - "**/*.qmd"
     - "**/*.ipynb"
@@ -21,12 +22,13 @@ website:
   bread-crumbs: true
   favicon: assets/brand/favicon.svg
   navbar:
+    pinned: true
     title: "AequilibraE"
     logo: assets/brand/aequilibrae-mark.svg
     logo-alt: ""
     search: true
     left:
-      - text: "Technical documentation"
+      - text: "Concepts"
         href: technical/index.qmd
       - text: "Python"
         href: python/index.qmd
@@ -82,9 +84,9 @@ interlinks:
 format:
   html:
     grid:
-      sidebar-width: 450px
+      sidebar-width: 285px
       body-width: 1080px
-      margin-width: 325px
+      margin-width: 260px
     theme:
       light: theme/light.scss
       dark: theme/dark.scss
