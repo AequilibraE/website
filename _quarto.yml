@@ -41,7 +41,8 @@ website:
         href: see-it-in-action.qmd
         target: _blank
       - text: 'Professional services <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'
-        href: https://www.outerloop.io/aequilibrae/
+        href: see-it-in-action.qmd#professional-services
+        target: _blank
       - text: "{{< meta ae-label >}}"
         menu:
           - text: "Latest release"

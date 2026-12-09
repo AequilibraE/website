@@ -15,6 +15,13 @@ local function svg(name, label, size)
   return pandoc.RawInline("html", icon.svg(name, label, size))
 end
 
+local function button_icon(name)
+  if name:match("^bi%-[a-z0-9][a-z0-9-]*$") then
+    return pandoc.RawInline("html", '<i class="bi ' .. name .. '" aria-hidden="true"></i>')
+  end
+  return svg(name)
+end
+
 local mode_icons = { freight = "truck" }
 
 local scales = {
@@ -55,10 +62,12 @@ return {
   button = function(args, kwargs)
     local classes = { "ae-btn", "ae-btn--" .. (text(kwargs.kind) or "primary") }
     if text(kwargs.size) == "sm" then table.insert(classes, "ae-btn--sm") end
-    local content = {}
+    local content = { pandoc.Str(text(args[1])) }
     local icon_name = text(kwargs.icon)
-    if icon_name then table.insert(content, svg(icon_name)) end
-    table.insert(content, pandoc.Str(text(args[1])))
+    if icon_name then
+      local position = text(kwargs["icon-position"]) == "end" and 2 or 1
+      table.insert(content, position, button_icon(icon_name))
+    end
     local link = pandoc.Link(content, text(kwargs.href) or "#", "", attr(classes))
     if text(kwargs.target) then link.attributes.target = text(kwargs.target) end
     return link

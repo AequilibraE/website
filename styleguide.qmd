@@ -52,16 +52,20 @@ Icons are read from `assets/icons`, drawn in the current text colour and hidden 
 ::: {.ae-row}
 {{< button "Get started" href="python/index.qmd" kind=primary icon=route >}}
 {{< button "Read the docs" href="technical/index.qmd" kind=secondary >}}
+{{< button "Visit Outer Loop Consulting" href="see-it-in-action.qmd#professional-services" kind=secondary target="_blank" icon=bi-box-arrow-up-right icon-position=end >}}
 {{< button "pip install aequilibrae" href="python/index.qmd" kind=accent >}}
 {{< button "API reference" href="python/index.qmd" kind=ghost >}}
 {{< button "Small" href="qgis/index.qmd" kind=secondary size=sm >}}
 :::
 
 Links to `.qmd` files resolve to the rendered pages. Use one accent button per page.
+Use `icon=route` for a local SVG or `icon=bi-box-arrow-up-right` for a Bootstrap icon.
+Set `icon-position=end` to put the icon after the label. This does not change where the link opens.
 
 ```markdown
 {{{< button "Get started" href="python/index.qmd" kind=primary icon=route >}}}
 {{{< button "Read the docs" href="technical/index.qmd" kind=secondary >}}}
+{{{< button "Visit Outer Loop Consulting" href="see-it-in-action.qmd#professional-services" kind=secondary target="_blank" icon=bi-box-arrow-up-right icon-position=end >}}}
 {{{< button "pip install aequilibrae" href="python/index.qmd" kind=accent >}}}
 {{{< button "API reference" href="python/index.qmd" kind=ghost >}}}
 {{{< button "Small" href="qgis/index.qmd" kind=secondary size=sm >}}}

@@ -12,15 +12,14 @@ listing:
 <section class="ae-hero" aria-labelledby="hero-title">
 <div class="ae-wrap ae-hero__grid">
 <div class="ae-hero__text">
-<p class="ae-eyebrow">Python · QGIS</p>
 <h1 id="hero-title">Open-Source Transportation modeling</h1>
 <p class="ae-hero__lede">Networks, assignment, distribution, transit and route choice in one open-source Python package, with a QGIS plugin for working on models in a map.</p>
 
 ::: {.ae-row .ae-hero__actions}
-{{< button "Theory" href="technical/index.qmd" kind=primary >}}
+{{< button "Concepts" href="technical/index.qmd" kind=primary >}}
 {{< button "Python" href="python/index.qmd" kind=primary >}}
 {{< button "QGIS" href="qgis/index.qmd" kind=primary >}}
-{{< button "Web - See it in action!" href="see-it-in-action.qmd" kind=accent target="_blank" >}}
+{{< button "Web - See it in action!" href="see-it-in-action.qmd" kind=accent target="_blank" icon=bi-box-arrow-up-right icon-position=end >}}
 :::
 
 </div>
@@ -30,19 +29,18 @@ listing:
 
 <section class="ae-section" aria-labelledby="ways-title">
 <div class="ae-wrap">
-<p class="ae-eyebrow">Documentation</p>
-<h2 id="ways-title">Three ways in</h2>
+<h2 id="ways-title">Documentation</h2>
 
 ::::: {.ae-cards}
-::: {.ae-card eyebrow="Reference" title="Technical documentation" href="technical/index.qmd"}
+::: {.ae-card title="Concepts" href="technical/index.qmd"}
 Methods, algorithms and the project data model behind AequilibraE.
 :::
 
-::: {.ae-card eyebrow="Package" title="Python" href="python/index.qmd"}
+::: {.ae-card title="Python" href="python/index.qmd"}
 Install the package, work through the examples and look up the API reference.
 :::
 
-::: {.ae-card eyebrow="Plugin" title="QGIS" href="qgis/index.qmd"}
+::: {.ae-card title="QGIS" href="qgis/index.qmd"}
 The QAequilibraE plugin: build, edit and run models in a map.
 :::
 
@@ -53,8 +51,7 @@ The QAequilibraE plugin: build, edit and run models in a map.
 
 <section class="ae-section ae-section--modules" aria-labelledby="modules-title">
 <div class="ae-wrap">
-<p class="ae-eyebrow">Technical documentation</p>
-<h2 id="modules-title">What you can model</h2>
+<h2 id="modules-title">Features</h2>
 Every model lives in one AequilibraE project, shared by the Python package and the QGIS plugin. [Project structure and data model &rarr;](technical/project-structure.qmd){.ae-more}
 
 ::::: {.ae-cards}
@@ -89,7 +86,6 @@ Gravity models and iterative proportional fitting.
 
 <section class="ae-advisory" aria-labelledby="advisory-title">
 <div class="ae-wrap">
-<p class="ae-eyebrow">Community</p>
 <h2 id="advisory-title">Advisory board</h2>
 <p>Practitioners and researchers who guide the direction of AequilibraE.</p>
 
@@ -104,8 +100,7 @@ Gravity models and iterative proportional fitting.
 <section class="ae-sponsors" aria-labelledby="sponsors-title">
 <div class="ae-wrap ae-sponsors__grid">
 <div>
-<p class="ae-eyebrow">Sponsors</p>
-<h2 id="sponsors-title">Sponsor the work you rely on</h2>
+<h2 id="sponsors-title">Sponsors</h2>
 <p>Sponsoring maintenance and new features is the most direct way to get the fixes and features your projects need. To talk about sponsorship, write to [aequilibrae@outerloop.io](mailto:aequilibrae@outerloop.io).</p>
 </div>
 <h3 class="ae-sponsors__label" id="sponsors-current">Current sponsors</h3>
@@ -126,12 +121,11 @@ Gravity models and iterative proportional fitting.
 <section class="ae-services" aria-labelledby="services-title">
 <div class="ae-wrap">
 <div class="ae-services__text">
-<p class="ae-eyebrow">Professional services</p>
 <h2 id="services-title">Training, model development and support</h2>
 <p>Outer Loop Consulting, the team behind AequilibraE, works with agencies and consultancies on training, model development and support.</p>
 
 ::: {.ae-row}
-{{< button "Visit Outer Loop Consulting" href="https://www.outerloop.io/aequilibrae/" kind=secondary >}}
+{{< button "Visit Outer Loop Consulting" href="see-it-in-action.qmd#professional-services" kind=secondary target="_blank" icon=bi-box-arrow-up-right icon-position=end >}}
 :::
 
 </div>
