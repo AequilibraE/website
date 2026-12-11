@@ -2,6 +2,8 @@
 docs_branch := "pedro/documentation"
 python_version := "3.12"
 
+set default-list := true
+
 sources := "_sources"
 aeq_sibling := justfile_directory() / "../aequilibrae"
 qaeq_sibling := justfile_directory() / "../qaequilibrae"

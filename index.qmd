@@ -1,5 +1,5 @@
 ---
-pagetitle: "AequilibraE: open-source transportation modeling"
+pagetitle: "AequilibraE"
 page-layout: custom
 listing:
   - id: advisory-strip
@@ -24,28 +24,6 @@ listing:
 
 </div>
 <img class="ae-hero__art" src="assets/illustrations/flow-map-graphite.svg" width="640" height="360" alt="Abstract road network drawn as lines, with the busiest links thicker and lighter.">
-</div>
-</section>
-
-<section class="ae-section" aria-labelledby="ways-title">
-<div class="ae-wrap">
-<h2 id="ways-title">Documentation</h2>
-
-::::: {.ae-cards}
-::: {.ae-card title="Concepts" href="technical/index.qmd"}
-Methods, algorithms and the project data model behind AequilibraE.
-:::
-
-::: {.ae-card title="Python" href="python/index.qmd"}
-Install the package, work through the examples and look up the API reference.
-:::
-
-::: {.ae-card title="QGIS" href="qgis/index.qmd"}
-The QAequilibraE plugin: build, edit and run models in a map.
-:::
-
-:::::
-
 </div>
 </section>
 
@@ -84,6 +62,141 @@ Gravity models and iterative proportional fitting.
 </div>
 </section>
 
+
+<section class="ae-ecosystem ae-section--sunken" aria-labelledby="ecosystem-title">
+<div class="ae-wrap">
+<h2 id="ecosystem-title">Complete Modelling Ecosystem</h2>
+
+<article class="ae-ecosystem__row" aria-labelledby="ecosystem-python">
+<div class="ae-ecosystem__copy">
+<h3 id="ecosystem-python"><img src="assets/brand/python.svg" width="36" height="36" alt=""> Python Library</h3>
+<p>Build, run and analyse transport models in Python. Use the full library or pick the tools you need for your own scripts.</p>
+
+[Explore the Python examples &rarr;](python/examples/index.qmd){.ae-more}
+
+</div>
+<div class="ae-ecosystem__code">
+
+```{.python filename="shortest_path.py"}
+from aequilibrae.paths import TrafficClass, TrafficAssignment
+
+tc_car = TrafficClass(
+    name="car",
+    mode="c",
+    cost="free_flow_time",
+    demand=matrix_car,
+)
+simple_assignment = TrafficAssignment(network=network, classes=[tc_car])
+link_loads = simple_assignment.execute()
+```
+
+</div>
+</article>
+
+<article class="ae-ecosystem__row ae-ecosystem__row--reverse" aria-labelledby="ecosystem-qgis">
+<div class="ae-ecosystem__copy">
+<h3 id="ecosystem-qgis"><img src="assets/brand/qgis.svg" width="36" height="36" alt=""> QGIS Plugin</h3>
+<p>Build, edit, run and analyse transport models directly in QGIS. Explore your results on the map alongside your other GIS layers.</p>
+
+[Explore the QGIS plugin &rarr;](qgis/index.qmd){.ae-more}
+
+</div>
+<figure class="ae-ecosystem__media">
+<img src="assets/home/qgis-trip-matrix.webp" width="1200" height="845" loading="lazy" decoding="async" alt="A selected row in the QGIS trip matrix colours the destination zones on the map by trip volume.">
+<figcaption>Viewing trips from a selected origin in QGIS</figcaption>
+</figure>
+</article>
+
+<article class="ae-ecosystem__row" aria-labelledby="ecosystem-web">
+<div class="ae-ecosystem__copy">
+<h3 id="ecosystem-web"><img src="assets/brand/geolibre.png" width="36" height="36" alt=""> Web Visualiser</h3>
+<p>Explore and share AequilibraE models in the browser with Outer Loop’s GeoLibre-based visualiser.</p>
+
+[Try the web visualiser &rarr;](see-it-in-action.qmd){.ae-more}
+
+</div>
+<figure class="ae-ecosystem__media">
+<video src="assets/home/geolibre-chicago.mp4" poster="assets/home/geolibre-chicago.webp" width="960" height="540" controls playsinline preload="none" aria-label="Traffic flow demo in the web visualiser" aria-describedby="ecosystem-web-caption">
+<a href="assets/home/geolibre-chicago.mp4">Download the traffic flow demo</a>
+</video>
+<figcaption id="ecosystem-web-caption">Exploring Chicago traffic flows in the browser</figcaption>
+</figure>
+</article>
+</div>
+</section>
+
+
+<section class="ae-open" aria-labelledby="open-title">
+<div class="ae-wrap ae-open__grid">
+<div class="ae-card ae-open__card">
+<h2 id="open-title">Fully Open</h2>
+
+<div class="ae-open__item">
+<i class="bi bi-github" aria-hidden="true"></i>
+<div>
+<h3>Open Source</h3>
+
+Browse the [code, discussions and contributions on GitHub](https://github.com/AequilibraE/aequilibrae).
+
+</div>
+</div>
+<div class="ae-open__item">
+<i class="bi bi-book" aria-hidden="true"></i>
+<div>
+<h3>Open Documentation</h3>
+
+Read the [theory](technical/index.qmd) and see how to apply it in [Python](python/index.qmd) or [QGIS](qgis/index.qmd).
+
+</div>
+</div>
+<div class="ae-open__item">
+<i class="bi bi-database" aria-hidden="true"></i>
+<div>
+<h3>Open File Formats</h3>
+
+Inspect [project data and results](technical/project-structure.qmd) in SQLite and trip or skim matrices in OpenMatrix (OMX).
+
+</div>
+</div>
+</div>
+<figure class="ae-open__tree">
+<figcaption><i class="bi bi-folder2-open" aria-hidden="true"></i> Example project</figcaption>
+<ul>
+<li><i class="bi bi-database" aria-hidden="true"></i> <code>project_database.sqlite</code></li>
+<li><i class="bi bi-filetype-yml" aria-hidden="true"></i> <code>parameters.yml</code></li>
+<li><i class="bi bi-folder" aria-hidden="true"></i> <code>matrices/</code>
+<ul>
+<li><i class="bi bi-file-earmark-binary" aria-hidden="true"></i> <code>demand.omx</code></li>
+<li><i class="bi bi-file-earmark-binary" aria-hidden="true"></i> <code>skims.omx</code></li>
+</ul>
+</li>
+</ul>
+</figure>
+</div>
+</section>
+
+<section class="ae-section ae-section--sunken" aria-labelledby="ways-title">
+<div class="ae-wrap">
+<h2 id="ways-title">Documentation</h2>
+
+::::: {.ae-cards}
+::: {.ae-card title="Concepts" href="technical/index.qmd"}
+Methods, algorithms and the project data model behind AequilibraE.
+:::
+
+::: {.ae-card title="Python" href="python/index.qmd"}
+Install the package, work through the examples and look up the API reference.
+:::
+
+::: {.ae-card title="QGIS" href="qgis/index.qmd"}
+The QAequilibraE plugin: build, edit and run models in a map.
+:::
+
+:::::
+
+</div>
+</section>
+
 <section class="ae-advisory" aria-labelledby="advisory-title">
 <div class="ae-wrap">
 <h2 id="advisory-title">Advisory board</h2>
@@ -97,7 +210,7 @@ Gravity models and iterative proportional fitting.
 </div>
 </section>
 
-<section class="ae-sponsors" aria-labelledby="sponsors-title">
+<section class="ae-sponsors ae-section--sunken" aria-labelledby="sponsors-title">
 <div class="ae-wrap ae-sponsors__grid">
 <div>
 <h2 id="sponsors-title">Sponsors</h2>
