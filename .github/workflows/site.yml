@@ -68,6 +68,16 @@ jobs:
             --site-url "$SITE_URL" --label develop
           quarto render
 
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          # Quarto uses the site's /website/ prefix for absolute links on the 404 page.
+          args: >-
+            --offline --include-fragments --no-progress
+            --root-dir '${{ github.workspace }}/_site'
+            --remap 'file://(.*)/_site/website/(.*) file://$1/_site/$2'
+            '_site/**/*.html'
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

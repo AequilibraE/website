@@ -6,7 +6,7 @@ search: false
 
 ::: {.ae-home}
 
-<section class="ae-hero ae-leaving" aria-labelledby="leaving-title">
+<section id="professional-services" class="ae-hero ae-leaving" aria-labelledby="leaving-title">
 <div class="ae-wrap">
 <p class="ae-eyebrow">Leaving AequilibraE</p>
 <h1 id="leaving-title">You're heading to Outer Loop</h1>
