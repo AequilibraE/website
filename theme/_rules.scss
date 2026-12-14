@@ -300,9 +300,10 @@ body.quarto-dark {
   .sidebar-item-text.active,
   .sidebar-item-container .active { color: var(--cobalt-ink); font-weight: 600; }
 
+  .sidebar-menu-container > ul > .sidebar-item > .sidebar-item-container > .sidebar-item-text,
   .sidebar-item-section > .sidebar-item-container .sidebar-item-text,
   .sidebar-item-section > .sidebar-item-container > a {
-    color: var(--ink);
+    &:not(.active) { color: var(--ink); }
     font-family: var(--font-display);
     font-weight: 600;
     letter-spacing: -0.005em;

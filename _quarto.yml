@@ -23,7 +23,7 @@ website:
   site-url: https://www.aequilibrae.com/latest/
   repo-url: https://github.com/AequilibraE/aequilibrae
   page-navigation: true
-  bread-crumbs: true
+  bread-crumbs: false
   favicon: assets/brand/favicon.svg
   navbar:
     pinned: true
