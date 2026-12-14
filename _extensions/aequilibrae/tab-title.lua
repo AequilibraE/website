@@ -1,6 +1,5 @@
--- Tab titles of the docs sections: "aeq - Page title". scripts/assemble.py sets ae-title-prefix on each section, with an
--- empty title-prefix so that Quarto does not append the site title. A page without a title (the API reference) takes its
--- first heading rather than Quarto's default, the file name; the splash pages have only a pagetitle.
+-- Use the full product name once in each documentation tab title.
+-- API pages can supply their title through the first heading and landing pages through pagetitle.
 function Pandoc(doc)
   local prefix = doc.meta["ae-title-prefix"]
   if not prefix then return end
@@ -12,6 +11,11 @@ function Pandoc(doc)
   end
   title = title or doc.meta.pagetitle
   if not title then return end
-  doc.meta.pagetitle = pandoc.utils.stringify(prefix) .. " - " .. pandoc.utils.stringify(title)
+  prefix = pandoc.utils.stringify(prefix)
+  title = pandoc.utils.stringify(title)
+  if title ~= prefix and title:sub(1, #prefix + 1) ~= prefix .. " " then
+    title = prefix .. " - " .. title
+  end
+  doc.meta.pagetitle = title
   return doc
 end

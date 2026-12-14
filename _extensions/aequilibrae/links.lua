@@ -1,14 +1,19 @@
 local site = "https://www.aequilibrae.com/latest/"
-local sections = { [site .. "technical/index.html"] = "technical", [site .. "python/index.html"] = "python", [site .. "qgis/index.html"] = "qgis" }
+local landing_pages = { [site .. "python/index.html"] = "python/index.html", [site .. "qgis/index.html"] = "qgis/index.html" }
+local concepts = site .. "concepts/"
+local examples = site .. "python/examples/"
 
 function Link(link)
-  -- Cross-product landing links use public URLs in the standalone docs.
-  local section = sections[link.target]
-  if not section then return end
+  -- Cross-product links use public URLs in the standalone docs.
+  local target = landing_pages[link.target]
+  if link.target:sub(1, #concepts) == concepts or link.target:sub(1, #examples) == examples then
+    target = link.target:sub(#site + 1)
+  end
+  if not target then return end
   local root = quarto.project.directory:gsub("\\", "/")
   local path = quarto.doc.input_file:gsub("\\", "/"):sub(#root + 2)
   local _, depth = path:gsub("/", "")
-  link.target = string.rep("../", depth) .. section .. "/index.html"
+  link.target = string.rep("../", depth) .. target
   return link
 end
 

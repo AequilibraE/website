@@ -16,7 +16,7 @@ listing:
 <p class="ae-hero__lede">Networks, assignment, distribution, transit and route choice in one open-source Python package, with a QGIS plugin for working on models in a map.</p>
 
 ::: {.ae-row .ae-hero__actions}
-{{< button "Concepts" href="technical/index.qmd" kind=primary >}}
+{{< button "Concepts" href="concepts/index.qmd" kind=primary >}}
 {{< button "Python" href="python/index.qmd" kind=primary >}}
 {{< button "QGIS" href="qgis/index.qmd" kind=primary >}}
 {{< button "Web - See it in action!" href="see-it-in-action.qmd" kind=accent target="_blank" icon=bi-box-arrow-up-right icon-position=end >}}
@@ -30,30 +30,30 @@ listing:
 <section class="ae-section ae-section--modules" aria-labelledby="modules-title">
 <div class="ae-wrap">
 <h2 id="modules-title">Features</h2>
-Every model lives in one AequilibraE project, shared by the Python package and the QGIS plugin. [Project structure and data model &rarr;](technical/project-structure.qmd){.ae-more}
+Every model lives in one AequilibraE project, shared by the Python package and the QGIS plugin. [Project structure and data model &rarr;](concepts/project-structure.qmd){.ae-more}
 
 ::::: {.ae-cards}
-::: {.ae-card icon="assignment" title="Traffic assignment" href="technical/traffic-assignment.qmd"}
+::: {.ae-card icon="assignment" title="Traffic assignment" href="concepts/traffic-assignment.qmd"}
 Static equilibrium with MSA, Frank-Wolfe, CFW and BFW.
 :::
 
-::: {.ae-card icon="bus" title="Public transport" href="technical/public-transport.qmd"}
+::: {.ae-card icon="bus" title="Public transport" href="concepts/public-transport.qmd"}
 GTFS import, transit assignment and skimming.
 :::
 
-::: {.ae-card icon="route" title="Route choice" href="technical/route-choice.qmd"}
+::: {.ae-card icon="route" title="Route choice" href="concepts/route-choice.qmd"}
 Choice sets and route choice models.
 :::
 
-::: {.ae-card icon="network" title="Networks and graphs" href="technical/networks.qmd"}
+::: {.ae-card icon="network" title="Networks and graphs" href="concepts/networks.qmd"}
 Links, nodes and modes, and the graphs every algorithm runs on.
 :::
 
-::: {.ae-card icon="travel-time" title="Path computation" href="technical/path-computation.qmd"}
+::: {.ae-card icon="travel-time" title="Path computation" href="concepts/path-computation.qmd"}
 Shortest paths and skim matrices.
 :::
 
-::: {.ae-card icon="matrix" title="Trip distribution" href="technical/distribution.qmd"}
+::: {.ae-card icon="matrix" title="Trip distribution" href="concepts/distribution.qmd"}
 Gravity models and iterative proportional fitting.
 :::
 
@@ -145,7 +145,7 @@ Browse the [code, discussions and contributions on GitHub](https://github.com/Ae
 <div>
 <h3>Open Documentation</h3>
 
-Read the [theory](technical/index.qmd) and see how to apply it in [Python](python/index.qmd) or [QGIS](qgis/index.qmd).
+Read the [theory](concepts/index.qmd) and see how to apply it in [Python](python/index.qmd) or [QGIS](qgis/index.qmd).
 
 </div>
 </div>
@@ -154,7 +154,7 @@ Read the [theory](technical/index.qmd) and see how to apply it in [Python](pytho
 <div>
 <h3>Open File Formats</h3>
 
-Inspect [project data and results](technical/project-structure.qmd) in SQLite and trip or skim matrices in OpenMatrix (OMX).
+Inspect [project data and results](concepts/project-structure.qmd) in SQLite and trip or skim matrices in OpenMatrix (OMX).
 
 </div>
 </div>
@@ -180,7 +180,7 @@ Inspect [project data and results](technical/project-structure.qmd) in SQLite an
 <h2 id="ways-title">Documentation</h2>
 
 ::::: {.ae-cards}
-::: {.ae-card title="Concepts" href="technical/index.qmd"}
+::: {.ae-card title="Concepts" href="concepts/index.qmd"}
 Methods, algorithms and the project data model behind AequilibraE.
 :::
 

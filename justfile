@@ -63,7 +63,15 @@ generate: clone _venv
 
 # Render each product's standalone documentation site.
 docs: generate
-    cd "{{ aequilibrae }}/docs" && quarto render
+    #!/bin/sh
+    set -eu
+    cd "{{ aequilibrae }}"
+    if [ -f docs/scripts/stage_concepts.py ]; then
+        "{{ QUARTO_PYTHON }}" docs/scripts/stage_concepts.py
+        quarto render docs/_preview
+    else
+        quarto render docs
+    fi
     cd "{{ qaequilibrae }}/docs" && quarto render
 
 # Refresh the combined site's docs without regenerating examples or rendering.

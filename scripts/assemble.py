@@ -1,6 +1,8 @@
 """Pull product-repo content into the website tree before `quarto render`."""
 import argparse
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import yaml
@@ -8,7 +10,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 
 SECTION_NAV = {
-    "technical": {"Documentation": "project-structure.html"},
+    "concepts": {"Documentation": "project-structure.html"},
     "python": {"Getting started": "installation.html", "Documentation": "api/index.html"},
     "qgis": {"Getting started": "getting_started.html", "Documentation": "menus_in_detail/project.html"},
 }
@@ -31,11 +33,15 @@ def hide_sidebar(page):
 def copy_section(docs, folder, repo):
     """Copy a product docs section, including its landing page."""
     shutil.rmtree(ROOT / folder, ignore_errors=True)
-    shutil.copytree(docs / folder, ROOT / folder)
+    stage_script = docs / "scripts" / "stage_concepts.py"
+    if folder == "concepts" and stage_script.is_file():
+        subprocess.run([sys.executable, str(stage_script), str(ROOT)], check=True)
+    else:
+        shutil.copytree(docs / folder, ROOT / folder)
     metadata = ROOT / folder / "_metadata.yml"
     data = yaml.safe_load(metadata.read_text(encoding="utf-8")) if metadata.exists() else {}
     data["ae-source"] = {"repo": repo, "branch": "develop", "root": "docs"}
-    data.update({"ae-title-prefix": "aeq", "title-prefix": ""})  # tab titles "aeq - Page title" (tab-title.lua)
+    data.update({"ae-title-prefix": "AequilibraE", "title-prefix": ""})  # See tab-title.lua
     data["sidebar"] = folder
     if folder in SECTION_NAV:
         links = {"Overview": "index.html", **SECTION_NAV[folder]}
@@ -67,11 +73,10 @@ def copy_sidebars(docs, ids, out):
     sidebars = [{**s, "style": "docked"} for s in sidebars if s.get("id") in ids]
     for sidebar in sidebars:
         folder = sidebar["id"]
-        if folder == "technical":
-            sidebar["title"] = "Concepts"
-        elif entry := SECTION_NAV.get(folder, {}).get("Getting started"):
-            excluded = {f"{folder}/index.qmd", f"{folder}/{Path(entry).with_suffix('.qmd')}"}
-            sidebar["contents"] = list(documentation_items(sidebar["contents"], excluded))
+        excluded = {f"{folder}/index.qmd"}
+        if entry := SECTION_NAV.get(folder, {}).get("Getting started"):
+            excluded.add(f"{folder}/{Path(entry).with_suffix('.qmd')}")
+        sidebar["contents"] = list(documentation_items(sidebar["contents"], excluded))
     write_yaml(ROOT / out, {"website": {"sidebar": sidebars}})
 
 
@@ -82,14 +87,14 @@ def assemble_qgis(source):
 
 
 def assemble_aequilibrae(source):
-    """Technical and Python sections; the data model, examples and API pages must be generated in the checkout first."""
+    """Concepts and Python sections; the data model, examples and API pages must be generated in the checkout first."""
     docs = Path(source) / "docs"
     inventory = docs / "objects.json"
     if not inventory.is_file():
         raise SystemExit(f"Missing {inventory}. Generate the AequilibraE docs first (just generate).")
-    for folder in ("technical", "python"):
+    for folder in ("concepts", "python"):
         copy_section(docs, folder, "AequilibraE/aequilibrae")
-    copy_sidebars(docs, ["technical", "python"], "_sidebar-aequilibrae.yml")
+    copy_sidebars(docs, ["concepts", "python"], "_sidebar-aequilibrae.yml")
     shutil.copy(inventory, ROOT / "objects.json")  # API inventory for the interlinks filter
 
 

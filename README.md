@@ -34,11 +34,13 @@ The build uses sibling checkouts at `../aequilibrae` and `../qaequilibrae` if th
 
 ### Edit a section landing page
 
-Edit `docs/technical/index.qmd` or `docs/python/index.qmd` in AequilibraE. Edit `docs/qgis/index.qmd` in QAequilibraE. For live preview in a product checkout, run `quarto preview docs` from its root after the first build.
+Edit `docs/concepts/index.qmd` or `docs/python/index.qmd` in AequilibraE. Edit `docs/qgis/index.qmd` in QAequilibraE.
+To preview the AequilibraE docs, run `python docs/scripts/stage_concepts.py` and then `quarto preview docs/_preview`.
+To preview the QAequilibraE docs, run `quarto preview docs`.
 
 To see product edits on the combined site, stop any running website preview. Run `just assemble` from this checkout, then `quarto preview`. Assembly copies the pages and navigation without rerunning examples. Run `just generate` first if the AequilibraE checkout has no generated API reference.
 
-Assembly replaces the local `technical/`, `python/`, and `qgis/` directories, including their landing pages. It also writes `_sidebar-aequilibrae.yml`, `_sidebar-qgis.yml`, `objects.json`, and `_channel.yml`. Git ignores all these outputs.
+Assembly replaces the local `concepts/`, `python/`, and `qgis/` directories, including their landing pages. It also writes `_sidebar-aequilibrae.yml`, `_sidebar-qgis.yml`, `objects.json`, and `_channel.yml`. Git ignores all these outputs.
 
 ## Publishing
 

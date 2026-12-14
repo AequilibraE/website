@@ -51,7 +51,7 @@ Icons are read from `assets/icons`, drawn in the current text colour and hidden 
 
 ::: {.ae-row}
 {{< button "Get started" href="python/index.qmd" kind=primary icon=route >}}
-{{< button "Read the docs" href="technical/index.qmd" kind=secondary >}}
+{{< button "Read the docs" href="concepts/index.qmd" kind=secondary >}}
 {{< button "Visit Outer Loop Consulting" href="see-it-in-action.qmd#professional-services" kind=secondary target="_blank" icon=bi-box-arrow-up-right icon-position=end >}}
 {{< button "pip install aequilibrae" href="python/index.qmd" kind=accent >}}
 {{< button "API reference" href="python/index.qmd" kind=ghost >}}
@@ -64,7 +64,7 @@ Set `icon-position=end` to put the icon after the label. This does not change wh
 
 ```markdown
 {{{< button "Get started" href="python/index.qmd" kind=primary icon=route >}}}
-{{{< button "Read the docs" href="technical/index.qmd" kind=secondary >}}}
+{{{< button "Read the docs" href="concepts/index.qmd" kind=secondary >}}}
 {{{< button "Visit Outer Loop Consulting" href="see-it-in-action.qmd#professional-services" kind=secondary target="_blank" icon=bi-box-arrow-up-right icon-position=end >}}}
 {{{< button "pip install aequilibrae" href="python/index.qmd" kind=accent >}}}
 {{{< button "API reference" href="python/index.qmd" kind=ghost >}}}
@@ -132,7 +132,7 @@ Static equilibrium with MSA, Frank-Wolfe, CFW and BFW.
 Import GTFS feeds and build transit graphs.
 :::
 
-::: {.ae-card icon="matrix" eyebrow="Module" title="Distribution" href="technical/index.qmd"}
+::: {.ae-card icon="matrix" eyebrow="Module" title="Distribution" href="concepts/index.qmd"}
 Gravity models and iterative proportional fitting.
 :::
 ::::
@@ -152,7 +152,7 @@ Import a network from OpenStreetMap and review its link types.
 
 ```markdown
 :::: {.ae-cards}
-::: {.ae-card icon="assignment" eyebrow="Module" title="Traffic assignment" href="technical/traffic-assignment.qmd"}
+::: {.ae-card icon="assignment" eyebrow="Module" title="Traffic assignment" href="concepts/traffic-assignment.qmd"}
 Static equilibrium with MSA, Frank-Wolfe, CFW and BFW.
 :::
 ::: {.ae-card title="Without icon or link"}
@@ -164,16 +164,16 @@ A card can hold only a title and some text.
 ## Related links
 
 ::: {.ae-related title="In practice"}
-- [Traffic assignment](technical/traffic-assignment.qmd)
+- [Traffic assignment](concepts/traffic-assignment.qmd)
 - [QGIS: Traffic assignment menu](qgis/index.qmd)
 :::
 
 A raised box with an eyebrow title and a compact list of links. The title is free text, so the same box serves
-"In practice" on technical pages, "Used in this example" on examples and "Examples using X" on API pages.
+"In practice" on Concepts pages, "Used in this example" on examples and "Examples using X" on API pages.
 
 ```markdown
 ::: {.ae-related title="In practice"}
-- [Traffic assignment](technical/traffic-assignment.qmd)
+- [Traffic assignment](concepts/traffic-assignment.qmd)
 - [QGIS: Traffic assignment menu](qgis/index.qmd)
 :::
 ```

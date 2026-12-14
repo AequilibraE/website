@@ -3,8 +3,12 @@ project:
   output-dir: _site
   post-render: python3 scripts/place_section_tabs.py
   render:
-    - "**/*.qmd"
-    - "**/*.ipynb"
+    - "*.qmd"
+    - "concepts/**/*.qmd"
+    - "concepts/**/*.ipynb"
+    - "python/**/*.qmd"
+    - "python/**/*.ipynb"
+    - "qgis/**/*.qmd"
   resources:
     - assets/**
 
@@ -29,7 +33,7 @@ website:
     search: true
     left:
       - text: "Concepts"
-        href: technical/index.qmd
+        href: concepts/index.qmd
       - text: "Python"
         href: python/index.qmd
       - text: "QGIS"
