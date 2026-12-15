@@ -84,17 +84,15 @@ from aequilibrae.traffic.vdf import bpr
 
 with create_example("sioux_falls") as project:
     demand = project.matrices.get_matrix("demand.omx", subset=["matrix"])
-    car = TrafficClass(
-        mode="c", cost="free_flow_time", demand=demand,
-        graph_options={"block_centroid_flows": False},
+    tc_car = TrafficClass(
+        name="car",
+        mode="c",
+        cost="free_flow_time",
+        demand=demand,
     )
-    assignment = TrafficAssignment(
-        network=project.road.build_network(), classes=[car],
-        time_field="free_flow_time", capacity_field="capacity",
-        algorithm="bfw", vdf=bpr, name_mapping={"alpha": "b", "beta": "power"},
-    )
-    flows = assignment.execute(max_iterations=100, rgap=0.001)
-    print(flows["PCE_tot"].head())
+    assignment = TrafficAssignment(network=network, classes=[tc_car])
+    link_loads = assignment.execute()
+    print(link_loads["PCE_tot"].head())
 ```
 
 </div>
