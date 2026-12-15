@@ -30,7 +30,7 @@ listing:
 <section class="ae-section ae-section--modules" aria-labelledby="modules-title">
 <div class="ae-wrap">
 <h2 id="modules-title">Features</h2>
-Python and QGIS can open the same AequilibraE project. [Project structure and data model &rarr;](concepts/project-structure.qmd){.ae-more}
+Python and QGIS open the same AequilibraE project. [Project structure and data model &rarr;](concepts/project-structure.qmd){.ae-more}
 
 ::::: {.ae-cards}
 ::: {.ae-card icon="assignment" title="Traffic assignment" href="concepts/traffic-assignment.qmd"}
@@ -70,7 +70,7 @@ Estimate trips between zones with a gravity model or adjust a matrix to match kn
 <article class="ae-ecosystem__row" aria-labelledby="ecosystem-python">
 <div class="ae-ecosystem__copy">
 <h3 id="ecosystem-python"><img src="assets/brand/python.svg" width="36" height="36" alt=""> Python library</h3>
-<p>This example uses <a href="python/installation.qmd#installation">AequilibraE 2.0</a> to estimate traffic on each road in Sioux Falls. Run it in a folder that does not already contain a <code>sioux_falls</code> directory.</p>
+<p>This example uses <a href="python/installation.qmd#installation">AequilibraE 2.0</a> to estimate traffic on each road in Sioux Falls.
 
 [Browse Python examples &rarr;](python/examples/index.qmd){.ae-more}
 
