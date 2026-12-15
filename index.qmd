@@ -121,10 +121,10 @@ with create_example("sioux_falls") as project:
 
 </div>
 <figure class="ae-ecosystem__media">
-<video src="assets/home/geolibre-chicago.mp4" poster="assets/home/geolibre-chicago.webp" width="960" height="540" controls playsinline preload="none" aria-label="Traffic flow demo in the web visualiser" aria-describedby="ecosystem-web-caption">
-<a href="assets/home/geolibre-chicago.mp4">Download the traffic flow demo</a>
+<video src="https://s3.us-east-1.amazonaws.com/outerloop.io-public-media/geo/AEG-100-finale_v05.mp4" poster="assets/home/geolibre-chicago.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="GeoLibre traffic flow demo" aria-describedby="ecosystem-web-caption">
+<a href="https://s3.us-east-1.amazonaws.com/outerloop.io-public-media/geo/AEG-100-finale_v05.mp4">Open the GeoLibre demo video</a>
 </video>
-<figcaption id="ecosystem-web-caption">Traffic volumes on the Chicago road network.</figcaption>
+<figcaption id="ecosystem-web-caption">How GeoLibre shows traffic flows at merges and diverges in Chicago.</figcaption>
 </figure>
 </article>
 </div>
