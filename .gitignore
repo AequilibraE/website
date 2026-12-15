@@ -1,11 +1,12 @@
 /_site/
+/_sources/
 /.quarto/
 *.quarto_ipynb
 
 **/*.quarto_ipynb
 
 /qgis/
-/technical/
+/concepts/
 /python/
 /_sidebar-qgis.yml
 /_sidebar-aequilibrae.yml

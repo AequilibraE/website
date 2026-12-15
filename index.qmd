@@ -1,5 +1,5 @@
 ---
-pagetitle: "AequilibraE: open-source transportation modeling"
+pagetitle: "AequilibraE"
 page-layout: custom
 listing:
   - id: advisory-strip
@@ -12,15 +12,14 @@ listing:
 <section class="ae-hero" aria-labelledby="hero-title">
 <div class="ae-wrap ae-hero__grid">
 <div class="ae-hero__text">
-<p class="ae-eyebrow">Python · QGIS</p>
-<h1 id="hero-title">Open-Source Transportation modeling</h1>
-<p class="ae-hero__lede">Networks, assignment, distribution, transit and route choice in one open-source Python package, with a QGIS plugin for working on models in a map.</p>
+<h1 id="hero-title">Open-source transport modeling</h1>
+<p class="ae-hero__lede">Multiclass traffic and transit assignment, route choice, network skimming, and matrix workflows. Scripted in Python, edited in QGIS, and grounded in science.</p>
 
 ::: {.ae-row .ae-hero__actions}
-{{< button "Theory" href="technical/index.qmd" kind=primary >}}
+{{< button "Concepts" href="concepts/index.qmd" kind=primary >}}
 {{< button "Python" href="python/index.qmd" kind=primary >}}
 {{< button "QGIS" href="qgis/index.qmd" kind=primary >}}
-{{< button "Web - See it in action!" href="see-it-in-action.qmd" kind=accent target="_blank" >}}
+{{< button "Try the web demo" href="see-it-in-action.qmd" kind=accent target="_blank" icon=bi-box-arrow-up-right icon-position=end >}}
 :::
 
 </div>
@@ -28,22 +27,34 @@ listing:
 </div>
 </section>
 
-<section class="ae-section" aria-labelledby="ways-title">
+<section class="ae-section ae-section--modules" aria-labelledby="modules-title">
 <div class="ae-wrap">
-<p class="ae-eyebrow">Documentation</p>
-<h2 id="ways-title">Three ways in</h2>
+<h2 id="modules-title">Features</h2>
+Python and QGIS open the same AequilibraE project. [Project structure and data model &rarr;](concepts/project-structure.qmd){.ae-more}
 
 ::::: {.ae-cards}
-::: {.ae-card eyebrow="Reference" title="Technical documentation" href="technical/index.qmd"}
-Methods, algorithms and the project data model behind AequilibraE.
+::: {.ae-card icon="assignment" title="Traffic assignment" href="concepts/traffic-assignment.qmd"}
+Estimate road traffic volumes and travel times at equilibrium.
 :::
 
-::: {.ae-card eyebrow="Package" title="Python" href="python/index.qmd"}
-Install the package, work through the examples and look up the API reference.
+::: {.ae-card icon="bus" title="Public transport" href="concepts/public-transport.qmd"}
+Import timetables from a GTFS feed and estimate passenger flows and travel times.
 :::
 
-::: {.ae-card eyebrow="Plugin" title="QGIS" href="qgis/index.qmd"}
-The QAequilibraE plugin: build, edit and run models in a map.
+::: {.ae-card icon="route" title="Route choice" href="concepts/route-choice.qmd"}
+Generate alternative routes and estimate the probability of choosing each one.
+:::
+
+::: {.ae-card icon="network" title="Networks and graphs" href="concepts/networks.qmd"}
+Build a graph from the links open to a given travel mode.
+:::
+
+::: {.ae-card icon="travel-time" title="Path computation" href="concepts/path-computation.qmd"}
+Find the shortest path between two nodes or calculate travel costs between zones.
+:::
+
+::: {.ae-card icon="matrix" title="Trip distribution" href="concepts/distribution.qmd"}
+Estimate trips between zones with a gravity model or adjust a matrix to match known totals.
 :::
 
 :::::
@@ -51,35 +62,139 @@ The QAequilibraE plugin: build, edit and run models in a map.
 </div>
 </section>
 
-<section class="ae-section ae-section--modules" aria-labelledby="modules-title">
+
+<section class="ae-ecosystem ae-section--sunken" aria-labelledby="ecosystem-title">
 <div class="ae-wrap">
-<p class="ae-eyebrow">Technical documentation</p>
-<h2 id="modules-title">What you can model</h2>
-Every model lives in one AequilibraE project, shared by the Python package and the QGIS plugin. [Project structure and data model &rarr;](technical/project-structure.qmd){.ae-more}
+<h2 id="ecosystem-title">Python, QGIS, and the web</h2>
+
+<article class="ae-ecosystem__row" aria-labelledby="ecosystem-python">
+<div class="ae-ecosystem__copy">
+<h3 id="ecosystem-python"><img src="assets/brand/python.svg" width="36" height="36" alt=""> Python library</h3>
+<p>This example uses <a href="python/installation.qmd#installation">AequilibraE 2.0</a> to estimate traffic on each road in Sioux Falls.
+
+[Browse Python examples &rarr;](python/examples/index.qmd){.ae-more}
+
+</div>
+<div class="ae-ecosystem__code">
+
+```{.python filename="traffic_assignment.py"}
+from aequilibrae.examples import create_example
+from aequilibrae.traffic import TrafficAssignment, TrafficClass
+from aequilibrae.traffic.vdf import bpr
+
+with create_example("sioux_falls") as project:
+    demand = project.matrices.get_matrix("demand.omx", subset=["matrix"])
+    tc_car = TrafficClass(
+        name="car",
+        mode="c",
+        cost="free_flow_time",
+        demand=demand,
+    )
+    assignment = TrafficAssignment(network=network, classes=[tc_car])
+    link_loads = assignment.execute()
+    print(link_loads["PCE_tot"].head())
+```
+
+</div>
+</article>
+
+<article class="ae-ecosystem__row ae-ecosystem__row--reverse" aria-labelledby="ecosystem-qgis">
+<div class="ae-ecosystem__copy">
+<h3 id="ecosystem-qgis"><img src="assets/brand/qgis.svg" width="36" height="36" alt=""> QGIS plugin</h3>
+<p>Edit a network, run a traffic assignment, and map the results alongside your existing QGIS layers.</p>
+
+[Read the QGIS guide &rarr;](qgis/index.qmd){.ae-more}
+
+</div>
+<figure class="ae-ecosystem__media">
+<img src="qgis/images/qgis-interface.png" width="2217" height="1731" loading="lazy" decoding="async" alt="Brisbane network in QGIS with the AequilibraE panel on the left and the Processing Toolbox on the right.">
+<figcaption>Network nodes and link types in central Brisbane. <a href="qgis/images/qgis-interface.png" aria-label="View the QGIS interface at full size">View full size</a></figcaption>
+</figure>
+</article>
+
+<article class="ae-ecosystem__row" aria-labelledby="ecosystem-web">
+<div class="ae-ecosystem__copy">
+<h3 id="ecosystem-web"><img src="assets/brand/geolibre.png" width="36" height="36" alt=""> Web viewer</h3>
+<p>Outer Loop’s free GeoLibre viewer lets you share model results with someone who wants to inspect the maps in a browser.</p>
+
+[Open the web viewer &rarr;](see-it-in-action.qmd){.ae-more}
+
+</div>
+<figure class="ae-ecosystem__media">
+<video src="https://s3.us-east-1.amazonaws.com/outerloop.io-public-media/geo/AEG-100-finale_v05.mp4" poster="assets/home/geolibre-chicago.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="GeoLibre traffic flow demo" aria-describedby="ecosystem-web-caption">
+<a href="https://s3.us-east-1.amazonaws.com/outerloop.io-public-media/geo/AEG-100-finale_v05.mp4">Open the GeoLibre demo video</a>
+</video>
+<figcaption id="ecosystem-web-caption">How GeoLibre shows traffic flows at merges and diverges in Chicago.</figcaption>
+</figure>
+</article>
+</div>
+</section>
+
+
+<section class="ae-open" aria-labelledby="open-title">
+<div class="ae-wrap ae-open__grid">
+<div class="ae-card ae-open__card">
+<h2 id="open-title">Source code, methods, and data</h2>
+
+<div class="ae-open__item">
+<i class="bi bi-github" aria-hidden="true"></i>
+<div>
+<h3>Source code</h3>
+
+Read the [AequilibraE source code on GitHub](https://github.com/AequilibraE/aequilibrae).
+
+</div>
+</div>
+<div class="ae-open__item">
+<i class="bi bi-book" aria-hidden="true"></i>
+<div>
+<h3>Methods</h3>
+
+The [methods guide](concepts/index.qmd) describes the algorithms used in [Python](python/index.qmd) and [QGIS](qgis/index.qmd).
+
+</div>
+</div>
+<div class="ae-open__item">
+<i class="bi bi-database" aria-hidden="true"></i>
+<div>
+<h3>File formats</h3>
+
+Inspect [project data and results](concepts/project-structure.qmd) in SQLite and trip or skim matrices in OpenMatrix (OMX).
+
+</div>
+</div>
+</div>
+<figure class="ae-open__tree">
+<figcaption><i class="bi bi-folder2-open" aria-hidden="true"></i> Example project</figcaption>
+<ul>
+<li><i class="bi bi-database" aria-hidden="true"></i> <code>project_database.sqlite</code></li>
+<li><i class="bi bi-filetype-yml" aria-hidden="true"></i> <code>parameters.yml</code></li>
+<li><i class="bi bi-folder" aria-hidden="true"></i> <code>matrices/</code>
+<ul>
+<li><i class="bi bi-file-earmark-binary" aria-hidden="true"></i> <code>demand.omx</code></li>
+<li><i class="bi bi-file-earmark-binary" aria-hidden="true"></i> <code>skims.omx</code></li>
+</ul>
+</li>
+</ul>
+</figure>
+</div>
+</section>
+
+<section class="ae-section ae-section--sunken" aria-labelledby="ways-title">
+<div class="ae-wrap">
+<h2 id="ways-title">Documentation</h2>
 
 ::::: {.ae-cards}
-::: {.ae-card icon="assignment" title="Traffic assignment" href="technical/traffic-assignment.qmd"}
-Static equilibrium with MSA, Frank-Wolfe, CFW and BFW.
+::: {.ae-card title="Concepts" href="concepts/index.qmd"}
+How projects store data and how the models work.
 :::
 
-::: {.ae-card icon="bus" title="Public transport" href="technical/public-transport.qmd"}
-GTFS import, transit assignment and skimming.
+::: {.ae-card title="Python" href="python/index.qmd"}
+Installation instructions, example notebooks, and the API reference.
 :::
 
-::: {.ae-card icon="route" title="Route choice" href="technical/route-choice.qmd"}
-Choice sets and route choice models.
-:::
-
-::: {.ae-card icon="network" title="Networks and graphs" href="technical/networks.qmd"}
-Links, nodes and modes, and the graphs every algorithm runs on.
-:::
-
-::: {.ae-card icon="travel-time" title="Path computation" href="technical/path-computation.qmd"}
-Shortest paths and skim matrices.
-:::
-
-::: {.ae-card icon="matrix" title="Trip distribution" href="technical/distribution.qmd"}
-Gravity models and iterative proportional fitting.
+::: {.ae-card title="QGIS" href="qgis/index.qmd"}
+Plugin setup, menu commands, and Processing Toolbox examples.
 :::
 
 :::::
@@ -89,9 +204,8 @@ Gravity models and iterative proportional fitting.
 
 <section class="ae-advisory" aria-labelledby="advisory-title">
 <div class="ae-wrap">
-<p class="ae-eyebrow">Community</p>
 <h2 id="advisory-title">Advisory board</h2>
-<p>Practitioners and researchers who guide the direction of AequilibraE.</p>
+<p>Transport practitioners and researchers advise the project.</p>
 
 ::: {#advisory-strip}
 :::
@@ -101,12 +215,11 @@ Gravity models and iterative proportional fitting.
 </div>
 </section>
 
-<section class="ae-sponsors" aria-labelledby="sponsors-title">
+<section class="ae-sponsors ae-section--sunken" aria-labelledby="sponsors-title">
 <div class="ae-wrap ae-sponsors__grid">
 <div>
-<p class="ae-eyebrow">Sponsors</p>
-<h2 id="sponsors-title">Sponsor the work you rely on</h2>
-<p>Sponsoring maintenance and new features is the most direct way to get the fixes and features your projects need. To talk about sponsorship, write to [aequilibrae@outerloop.io](mailto:aequilibrae@outerloop.io).</p>
+<h2 id="sponsors-title">Sponsors</h2>
+<p>Sponsors fund maintenance, bug fixes, and new features. To sponsor work on AequilibraE, email [aequilibrae@outerloop.io](mailto:aequilibrae@outerloop.io).</p>
 </div>
 <h3 class="ae-sponsors__label" id="sponsors-current">Current sponsors</h3>
 <ul class="ae-sponsors__logos" aria-labelledby="sponsors-current">
@@ -126,12 +239,11 @@ Gravity models and iterative proportional fitting.
 <section class="ae-services" aria-labelledby="services-title">
 <div class="ae-wrap">
 <div class="ae-services__text">
-<p class="ae-eyebrow">Professional services</p>
 <h2 id="services-title">Training, model development and support</h2>
-<p>Outer Loop Consulting, the team behind AequilibraE, works with agencies and consultancies on training, model development and support.</p>
+<p>Outer Loop Consulting trains modeling teams and helps agencies and consultancies build and maintain AequilibraE models.</p>
 
 ::: {.ae-row}
-{{< button "Visit Outer Loop Consulting" href="https://www.outerloop.io/aequilibrae/" kind=secondary >}}
+{{< button "Visit Outer Loop Consulting" href="see-it-in-action.qmd#professional-services" kind=secondary target="_blank" icon=bi-box-arrow-up-right icon-position=end >}}
 :::
 
 </div>

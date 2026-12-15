@@ -40,10 +40,11 @@
   role: Researcher
   image: assets/people/scott-smith.jpg
   bio: >-
-    Scott is a senior operations research analyst at the U.S. DOT Volpe Center, with more than 25 years of applying
-    technology to transportation operations and safety across all modes. He co-authored the General Modeling Network
-    Specification (GMNS) and co-organizes the Zephyr Foundation's learning sessions. He holds a PhD in Transportation
-    Systems from MIT, and was an early adopter of AequilibraE.
+    Scott is a senior operations research analyst at the U.S. DOT Volpe Center,
+    with more than 25 years of applying technology to transportation operations
+    and safety across all modes. He co-authored the General Modeling Network
+    Specification (GMNS). He holds a PhD in Transportation Systems from MIT, and
+    was an early adopter of AequilibraE.
   links:
     linkedin: https://www.linkedin.com/in/scottsmithtr
 

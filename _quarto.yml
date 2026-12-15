@@ -1,9 +1,14 @@
 project:
   type: website
   output-dir: _site
+  post-render: python3 scripts/place_section_tabs.py
   render:
-    - "**/*.qmd"
-    - "**/*.ipynb"
+    - "*.qmd"
+    - "concepts/**/*.qmd"
+    - "concepts/**/*.ipynb"
+    - "python/**/*.qmd"
+    - "python/**/*.ipynb"
+    - "qgis/**/*.qmd"
   resources:
     - assets/**
 
@@ -18,16 +23,17 @@ website:
   site-url: https://www.aequilibrae.com/latest/
   repo-url: https://github.com/AequilibraE/aequilibrae
   page-navigation: true
-  bread-crumbs: true
+  bread-crumbs: false
   favicon: assets/brand/favicon.svg
   navbar:
+    pinned: true
     title: "AequilibraE"
     logo: assets/brand/aequilibrae-mark.svg
     logo-alt: ""
     search: true
     left:
-      - text: "Technical documentation"
-        href: technical/index.qmd
+      - text: "Concepts"
+        href: concepts/index.qmd
       - text: "Python"
         href: python/index.qmd
       - text: "QGIS"
@@ -39,7 +45,8 @@ website:
         href: see-it-in-action.qmd
         target: _blank
       - text: 'Professional services <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'
-        href: https://www.outerloop.io/aequilibrae/
+        href: see-it-in-action.qmd#professional-services
+        target: _blank
       - text: "{{< meta ae-label >}}"
         menu:
           - text: "Latest release"
@@ -82,9 +89,9 @@ interlinks:
 format:
   html:
     grid:
-      sidebar-width: 450px
+      sidebar-width: 285px
       body-width: 1080px
-      margin-width: 325px
+      margin-width: 260px
     theme:
       light: theme/light.scss
       dark: theme/dark.scss

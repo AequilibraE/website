@@ -12,37 +12,47 @@ local function html_escape(s)
 end
 
 function Pandoc(doc)
-  if text(doc.meta["page-layout"]) == "custom" then
-    local tabs = doc.meta["ae-splash-tabs"]
-    if not tabs then return end
-    local label = text(doc.meta["pagetitle"])
-    if label == "" then label = "Section" end
-    local parts = { '<nav class="ae-tabs ae-tabs--level1" data-ae-splash-tabs="true" aria-label="' .. html_escape(label) .. ' documentation">' }
-    for _, tab in ipairs(tabs) do
-      local href = html_escape(text(tab.href))
-      local title = html_escape(text(tab.text))
-      local cls = tab.active == true and ' class="active" aria-current="page"' or ""
-      parts[#parts + 1] = '<a href="' .. href .. '"' .. cls .. '>' .. title .. '</a>'
-    end
-    parts[#parts + 1] = '</nav>'
-    table.insert(doc.blocks, pandoc.RawBlock("html", table.concat(parts, "")))
-    quarto.doc.add_html_dependency({
-      name = "ae-page-actions",
-      version = "1.0.0",
-      scripts = { { path = "page-actions.js", afterBody = true } },
-    })
-    return doc
-  end
-
+  local tabs = doc.meta["ae-section-tabs"]
   local src = doc.meta["ae-source"]
-  if not src then return end
+  local splash = text(doc.meta["page-layout"]) == "custom"
+  if not tabs and (splash or not src) then return end
 
   local root = (quarto.project.directory or ""):gsub("\\", "/")
   local path = quarto.doc.input_file:gsub("\\", "/"):sub(#root + 2)
+  if tabs then
+    local _, depth = path:gsub("/", "")
+    local prefix = string.rep("../", depth)
+    local current = path:gsub("%.qmd$", ".html"):gsub("%.ipynb$", ".html")
+    local active_index = #tabs
+    for i, tab in ipairs(tabs) do
+      if text(tab.href) == current then active_index = i; break end
+    end
+    quarto.doc.include_text("in-header", '<meta name="ae-section-nav" content="' .. html_escape(text(tabs[1].href)) .. '">')
+    local parts = { '<nav class="ae-tabs" data-ae-section-tabs aria-label="Section navigation">' }
+    for i, tab in ipairs(tabs) do
+      local href = text(tab.href)
+      local active = ""
+      if i == active_index then
+        active = href == current and ' class="active" aria-current="page"' or ' class="active" aria-current="true"'
+      end
+      parts[#parts + 1] = '<a href="' .. prefix .. html_escape(href) .. '"' .. active .. '>' .. html_escape(text(tab.text)) .. '</a>'
+    end
+    parts[#parts + 1] = '</nav>'
+    table.insert(doc.blocks, 1, pandoc.RawBlock("html", table.concat(parts, "")))
+  end
+
+  quarto.doc.add_html_dependency({
+    name = "ae-page-actions",
+    version = "1.0.0",
+    scripts = { { path = "page-actions.js", afterBody = true } },
+  })
+  if splash or not src then return doc end
   -- An example notebook is generated from the plot_<name>.py script next to it
   local script = quarto.doc.input_file:gsub("([^/\\]+)%.ipynb$", "plot_%1.py")
   local f = io.open(script)
   if f then f:close(); path = path:gsub("([^/]+)%.ipynb$", "plot_%1.py") end
+  local source_paths = doc.meta["ae-source-paths"]
+  if source_paths and source_paths[path] then path = text(source_paths[path]) end
   local repo = "https://github.com/" .. text(src.repo)
   local dir = text(src.root)
   if dir ~= "" then path = dir .. "/" .. path end
@@ -55,10 +65,5 @@ function Pandoc(doc)
   })
   table.insert(doc.blocks, pandoc.Div(links, pandoc.Attr("", { "ae-page-actions" })))
 
-  quarto.doc.add_html_dependency({
-    name = "ae-page-actions",
-    version = "1.0.0",
-    scripts = { { path = "page-actions.js", afterBody = true } },
-  })
   return doc
 end

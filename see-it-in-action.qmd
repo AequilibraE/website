@@ -6,15 +6,19 @@ search: false
 
 ::: {.ae-home}
 
-<section class="ae-hero ae-leaving" aria-labelledby="leaving-title">
+<section id="professional-services" class="ae-hero ae-leaving" aria-labelledby="leaving-title">
 <div class="ae-wrap">
 <p class="ae-eyebrow">Leaving AequilibraE</p>
 <h1 id="leaving-title">You're heading to Outer Loop</h1>
-<p class="ae-hero__lede">See it in action runs on geo.outerloop.io, Outer Loop Consulting's web platform for AequilibraE. It's a separate site, run by Outer Loop Consulting rather than the AequilibraE project.</p>
-<p class="ae-leaving__count" aria-live="polite">Taking you there in <span id="ae-leaving-time">10 seconds</span>.</p>
+<p class="ae-hero__lede"><span id="ae-leaving-destination">Both destinations are on separate sites.</span> Outer Loop Consulting runs these sites, not the AequilibraE project.</p>
+<p id="ae-leaving-count" class="ae-leaving__count" aria-live="polite" hidden>Taking you there in <span id="ae-leaving-time">10 seconds</span>.</p>
 
 ::: {.ae-row .ae-hero__actions}
-{{< button "Go now" href="https://geo.outerloop.io/" kind=accent target="_self" >}}
+<a id="ae-leaving-go" class="ae-btn ae-btn--accent" target="_self" style="display: none">Go now</a>
+<noscript>
+<a class="ae-btn ae-btn--outline" href="https://geo.outerloop.io/" target="_self">See it in action</a>
+<a class="ae-btn ae-btn--outline" href="https://www.outerloop.io/aequilibrae/" target="_self">Professional services</a>
+</noscript>
 {{< button "Stay on AequilibraE" href="index.qmd" kind=outline target="_self" >}}
 :::
 
@@ -25,11 +29,20 @@ search: false
 
 <script>
 (function () {
+  var services = location.hash === "#professional-services";
+  var destination = services ? "https://www.outerloop.io/aequilibrae/" : "https://geo.outerloop.io/";
+  document.getElementById("ae-leaving-destination").textContent = services
+    ? "Professional services are listed at outerloop.io."
+    : "See it in action runs on geo.outerloop.io, a web platform for AequilibraE.";
+  var go = document.getElementById("ae-leaving-go");
+  go.href = destination;
+  go.style.removeProperty("display");
+  document.getElementById("ae-leaving-count").hidden = false;
   var left = 10, time = document.getElementById("ae-leaving-time");
   var timer = setInterval(function () {
     left -= 1;
     time.textContent = left + (left === 1 ? " second" : " seconds");
-    if (left === 0) { clearInterval(timer); location.replace("https://geo.outerloop.io/"); }
+    if (left === 0) { clearInterval(timer); location.replace(destination); }
   }, 1000);
 })();
 </script>

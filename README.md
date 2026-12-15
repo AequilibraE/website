@@ -2,21 +2,45 @@
 
 The documentation site for AequilibraE, built with [Quarto](https://quarto.org).
 
-## Build
+## Build locally
 
-Section content lives in the product repos and is pulled in before rendering. The AequilibraE pages need their
-generated parts first (data model, executed examples, API reference), built in the aequilibrae checkout with
-AequilibraE importable; see its `docs/python/development/documentation.qmd`. Then assemble and render:
+Install Git, [just](https://just.systems/), [uv](https://docs.astral.sh/uv/), and [Quarto](https://quarto.org/).
+The AequilibraE build also needs a compiler with OpenMP support and SpatiaLite.
 
+On macOS with Homebrew:
+
+```sh
+brew install llvm libspatialite
+export CC="$(brew --prefix llvm)/bin/clang"
+export CXX="$(brew --prefix llvm)/bin/clang++"
+export AEQ_SPATIALITE_DIR="$(brew --prefix libspatialite)/lib"
 ```
-python scripts/assemble.py --aequilibrae ../aequilibrae --qaequilibrae ../qaequilibrae
-quarto preview   # or quarto render, to _site/
+
+On Ubuntu:
+
+```sh
+sudo apt-get install build-essential libsqlite3-mod-spatialite libspatialite-dev
 ```
 
-It needs Python with PyYAML. It replaces `technical/`, `python/` and `qgis/` with the checkouts' `docs/technical/`,
-`docs/python/` and `docs/qgis/`, replaces each section's `index.qmd` with its splash page from `_splash/`, and writes `_sidebar-aequilibrae.yml`, `_sidebar-qgis.yml`, `objects.json` (the API
-inventory for interlinks) and `_channel.yml` (all gitignored). Channel options: `--site-url`, `--label` (text of the
-navbar version menu) and `--analytics`.
+From the website checkout, run:
+
+```sh
+just build
+```
+
+The build uses sibling checkouts at `../aequilibrae` and `../qaequilibrae` if they exist. It uses their current branches and uncommitted files without pulling or switching branches. If a checkout is absent, the build clones `pedro/documentation` into `_sources/`.
+
+`just build` generates the AequilibraE pages, renders both standalone docs sites, and renders the combined site into `_site/`. The examples download data and need network access.
+
+### Edit a section landing page
+
+Edit `docs/concepts/index.qmd` or `docs/python/index.qmd` in AequilibraE. Edit `docs/qgis/index.qmd` in QAequilibraE.
+To preview the AequilibraE docs, run `python docs/scripts/stage_concepts.py` and then `quarto preview docs/_preview`.
+To preview the QAequilibraE docs, run `quarto preview docs`.
+
+To see product edits on the combined site, stop any running website preview. Run `just assemble` from this checkout, then `quarto preview`. Assembly copies the pages and navigation without rerunning examples. Run `just generate` first if the AequilibraE checkout has no generated API reference.
+
+Assembly replaces the local `concepts/`, `python/`, and `qgis/` directories, including their landing pages. It also writes `_sidebar-aequilibrae.yml`, `_sidebar-qgis.yml`, `objects.json`, and `_channel.yml`. Git ignores all these outputs.
 
 ## Publishing
 
