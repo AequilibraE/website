@@ -1,0 +1,32 @@
+<%
+const icons = {
+  website: ["bi-globe", "Website"],
+  linkedin: ["bi-linkedin", "LinkedIn"],
+  github: ["bi-github", "GitHub"],
+  scholar: ["bi-mortarboard", "Google Scholar"],
+  orcid: [null, "ORCID"],
+  bluesky: ["bi-bluesky", "Bluesky"],
+  x: ["bi-twitter-x", "X"],
+  mastodon: ["bi-mastodon", "Mastodon"],
+};
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+%>
+<div class="list ae-people">
+<% for (const item of items) { %>
+<article class="ae-person quarto-post" id="<%- slug(item.name) %>">
+<img class="ae-person__img" src="<%- item.image %>" alt="Portrait of <%- item.name %>" loading="lazy" width="112" height="112">
+<div class="ae-person__text">
+<h2 class="ae-person__name"><%- item.name %></h2>
+<p class="ae-person__role"><%- [item.role, item.affiliation].filter(Boolean).join(" · ") %></p>
+<p class="ae-person__bio"><%- item.bio %></p>
+<% if (item.links) { %>
+<ul class="ae-person__links">
+<% for (const [key, [icon, label]] of Object.entries(icons)) { if (item.links[key]) { %>
+<li><a class="ae-person__link" href="<%- item.links[key] %>" aria-label="<%- label %> of <%- item.name %>" title="<%- label %>"><% if (icon) { %><i class="bi <%- icon %>" aria-hidden="true"></i><% } else { %><span class="ae-person__label" aria-hidden="true">ORCID</span><% } %></a></li>
+<% } } %>
+</ul>
+<% } %>
+</div>
+</article>
+<% } %>
+</div>

@@ -1,0 +1,100 @@
+name: Site
+
+# Builds the website from the AequilibraE and QAequilibraE branches below and publishes it to GitHub Pages.
+# Pull requests are built but not published.
+
+on:
+  push:
+    branches: [main, pedro/initial_website]
+  pull_request:
+  repository_dispatch:
+  workflow_dispatch:
+
+env:
+  AEQUILIBRAE_REF: pedro/documentation
+  QAEQUILIBRAE_REF: pedro/documentation
+  SITE_URL: https://aequilibrae.github.io/website/
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: build-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: AequilibraE/qaequilibrae
+          ref: ${{ env.QAEQUILIBRAE_REF }}
+          path: _sources/qaequilibrae
+
+      - uses: actions/checkout@v7
+        with:
+          repository: AequilibraE/aequilibrae
+          ref: ${{ env.AEQUILIBRAE_REF }}
+          path: _sources/aequilibrae
+
+      - uses: astral-sh/setup-uv@v10.0.1
+        with:
+          python-version: "3.12"
+
+      # AequilibraE is built from the checkout: the examples run against it and the API reference reads it
+      - name: Install AequilibraE
+        working-directory: _sources/aequilibrae
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsqlite3-mod-spatialite libspatialite-dev
+          uv venv --python 3.12 "$GITHUB_WORKSPACE/.venv"
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+          uv pip install --python "$GITHUB_WORKSPACE/.venv" ".[create]" --group docs pyyaml
+
+      - name: Generate the AequilibraE pages
+        working-directory: _sources/aequilibrae
+        run: |
+          python docs/scripts/data_model.py
+          python docs/scripts/examples.py
+          cd docs && quartodoc build
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Build
+        run: |
+          python scripts/assemble.py --aequilibrae _sources/aequilibrae --qaequilibrae _sources/qaequilibrae \
+            --site-url "$SITE_URL" --label develop
+          quarto render
+
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          # Quarto uses the site's /website/ prefix for absolute links on the 404 page.
+          args: >-
+            --offline --include-fragments --no-progress
+            --root-dir '${{ github.workspace }}/_site'
+            --remap 'file://(.*)/_site/website/(.*) file://$1/_site/$2'
+            '_site/**/*.html'
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

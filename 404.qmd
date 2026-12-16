@@ -1,0 +1,12 @@
+---
+title: "Page not found"
+toc: false
+---
+
+The page you asked for does not exist, or it has moved. Try one of the sections:
+
+- [Concepts](concepts/index.qmd): the methods and data model behind AequilibraE
+- [Python](python/index.qmd): the AequilibraE package
+- [QGIS](qgis/index.qmd): the QAequilibraE plugin
+
+Documentation of older releases is listed under [Previous versions](versions.qmd).

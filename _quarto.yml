@@ -1,0 +1,111 @@
+project:
+  type: website
+  output-dir: _site
+  post-render: python3 scripts/place_section_tabs.py
+  render:
+    - "*.qmd"
+    - "concepts/**/*.qmd"
+    - "concepts/**/*.ipynb"
+    - "python/**/*.qmd"
+    - "python/**/*.ipynb"
+    - "qgis/**/*.qmd"
+  resources:
+    - assets/**
+
+metadata-files:
+  - _sidebar-aequilibrae.yml
+  - _sidebar-qgis.yml
+  - _channel.yml
+
+website:
+  title: "AequilibraE"
+  description: "Documentation for AequilibraE, an open-source package for transportation modeling, available as a Python package and as a QGIS plugin."
+  site-url: https://www.aequilibrae.com/latest/
+  repo-url: https://github.com/AequilibraE/aequilibrae
+  page-navigation: true
+  bread-crumbs: false
+  favicon: assets/brand/favicon.svg
+  navbar:
+    pinned: true
+    title: "AequilibraE"
+    logo: assets/brand/aequilibrae-mark.svg
+    logo-alt: ""
+    search: true
+    left:
+      - text: "Concepts"
+        href: concepts/index.qmd
+      - text: "Python"
+        href: python/index.qmd
+      - text: "QGIS"
+        href: qgis/index.qmd
+    right:
+      - text: "Advisory board"
+        href: advisory-board.qmd
+      - text: 'See it in action <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'
+        href: see-it-in-action.qmd
+        target: _blank
+      - text: 'Professional services <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'
+        href: see-it-in-action.qmd#professional-services
+        target: _blank
+      - text: "{{< meta ae-label >}}"
+        menu:
+          - text: "Latest release"
+            href: https://www.aequilibrae.com/latest/
+          - text: "Development version"
+            href: https://www.aequilibrae.com/develop/
+          - text: "Previous versions"
+            href: versions.qmd
+      - icon: github
+        href: https://github.com/AequilibraE/aequilibrae
+        aria-label: GitHub
+  search:
+    location: navbar
+    type: overlay
+  page-footer:
+    left: "© 2026 AequilibraE developers · a product of [Outer Loop Consulting](https://www.outerloop.io)"
+    right:
+      - text: "GitHub"
+        href: https://github.com/AequilibraE
+      - text: "PyPI"
+        href: https://pypi.org/project/aequilibrae/
+      - text: "QGIS plugin"
+        href: https://plugins.qgis.org/plugins/qaequilibrae/
+      - text: "Licence"
+        href: https://github.com/AequilibraE/aequilibrae/blob/develop/LICENSE.TXT
+
+ae-source:
+  repo: AequilibraE/website
+  branch: main
+  root: ""
+
+filters:
+  - aequilibrae
+  - interlinks
+
+# objects.json comes from quartodoc in the aequilibrae checkout (scripts/assemble.py copies it)
+interlinks:
+  autolink: false
+
+format:
+  html:
+    grid:
+      sidebar-width: 285px
+      body-width: 1080px
+      margin-width: 260px
+    theme:
+      light: theme/light.scss
+      dark: theme/dark.scss
+    css:
+      - theme/tokens.css
+      - theme/components.css
+      - theme/home.css
+      - theme/advisory.css
+      - theme/gallery.css
+      - theme/docs.css
+    respect-user-color-scheme: true
+    highlight-style:
+      light: theme/highlight-light.theme
+      dark: theme/highlight-dark.theme
+    toc: true
+    code-copy: true
+    link-external-newwindow: false
